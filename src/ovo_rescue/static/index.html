@@ -1,21 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OVO Rescue — Track 3 Deal Recovery Desk</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ovo_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C81E2C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='20' fill='white'%3Eo%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0E0D0C;
+      --surface: #161514;
+      --surface-muted: #201E1C;
+      --selected-bg: #1D1B19;
+      --border: #2B2826;
+      --border-hover: #3F3B37;
+      --border-strong: #57524C;
+      --ink: #F5F3EF;
+      --ink-inverse: #111111;
+      --btn-ink-hover: #E2DFDA;
+      --ink-secondary: #C7C2BA;
+      --ink-muted: #8E877E;
+      --crimson: #F24855;
+      --crimson-soft: rgba(242, 72, 85, 0.14);
+      --crimson-border: rgba(242, 72, 85, 0.36);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.30);
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.32);
+      --emerald-hover: rgba(52, 211, 153, 0.22);
+      --slate: #94A3B8;
+      --slate-soft: rgba(148, 163, 184, 0.13);
+      --slate-border: rgba(148, 163, 184, 0.28);
+      --backdrop: rgba(0, 0, 0, 0.68);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
       --canvas: #FAF9F7;
       --surface: #FFFFFF;
       --surface-muted: #F4F2EE;
+      --selected-bg: #FFFFFF;
       --border: #E7E5E4;
       --border-hover: #D6D3D1;
+      --border-strong: #A8A29E;
       --ink: #111111;
+      --ink-inverse: #FFFFFF;
+      --btn-ink-hover: #292524;
       --ink-secondary: #44403C;
       --ink-muted: #78716C;
       --crimson: #C81E2C;
@@ -27,19 +82,18 @@
       --emerald: #0F6E56;
       --emerald-soft: #ECFDF5;
       --emerald-border: #A7F3D0;
+      --emerald-hover: #D1FAE5;
       --slate: #475569;
       --slate-soft: #F1F5F9;
       --slate-border: #CBD5E1;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --backdrop: rgba(17, 17, 17, 0.44);
       --shadow-modal: 0 24px 64px rgba(17, 17, 17, 0.16);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      scrollbar-color: var(--border-hover) transparent;
+    }
     html, body { height: 100%; margin: 0; }
     body {
       font-family: var(--font-sans);
@@ -152,7 +206,28 @@
     }
     .eval-trigger:hover {
       border-color: var(--emerald);
-      background: #D1FAE5;
+      background: var(--emerald-hover);
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+      color: var(--ink);
     }
 
     .btn {
@@ -172,20 +247,20 @@
       transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
       white-space: nowrap;
     }
-    .btn:hover { background: var(--surface-muted); border-color: #A8A29E; }
+    .btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-ink {
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--ink-inverse);
       border-color: var(--ink);
     }
-    .btn-ink:hover { background: #292524; border-color: #292524; }
+    .btn-ink:hover { background: var(--btn-ink-hover); border-color: var(--btn-ink-hover); }
     .btn-rescue {
       background: var(--emerald-soft);
       border-color: var(--emerald-border);
       color: var(--emerald);
     }
-    .btn-rescue:hover { background: #D1FAE5; border-color: var(--emerald); }
+    .btn-rescue:hover { background: var(--emerald-hover); border-color: var(--emerald); }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
     .btn-ghost {
       border-color: transparent;
@@ -306,7 +381,12 @@
       transition: background 0.12s ease, color 0.12s ease;
     }
     .seg-btn:hover { color: var(--ink); }
-    .seg-btn.active { background: var(--ink); color: #FFFFFF; }
+    .seg-btn.active { background: var(--ink); color: var(--ink-inverse); }
+    .composer-card .seg-btn.active {
+      background: var(--surface-muted);
+      color: var(--ink);
+      border: 1px solid var(--border-hover);
+    }
 
     .cat-strip {
       display: flex;
@@ -332,7 +412,7 @@
     .cat-chip.active {
       border-color: var(--ink);
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--ink-inverse);
     }
     .cat-chip .cnt {
       font-family: var(--font-mono);
@@ -357,6 +437,7 @@
       padding: 5px 10px;
     }
     .field-search { width: 188px; }
+    .field-search::placeholder { color: var(--ink-muted); opacity: 1; }
     .field-search:focus, .field-select:focus {
       background: var(--surface);
       border-color: var(--ink);
@@ -421,7 +502,7 @@
     .deal-card.selected {
       border: 1.5px solid var(--ink);
       padding: 11.5px 12.5px;
-      background: #FFFFFF;
+      background: var(--selected-bg);
     }
     .deal-card.resolved { opacity: 0.58; }
     .deal-card-top {
@@ -519,7 +600,7 @@
     .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
     .tag-slate { background: var(--slate-soft); color: var(--slate); border-color: var(--slate-border); }
     .tag-stone { background: var(--surface-muted); color: var(--ink-secondary); border-color: var(--border); }
-    .tag-ink { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .tag-ink { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
 
     /* Right Rescue Desk */
     .desk-scroll {
@@ -786,7 +867,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 17, 17, 0.44);
+      background: var(--backdrop);
       display: none;
       align-items: center;
       justify-content: center;
@@ -922,7 +1003,7 @@
       bottom: 20px;
       right: 20px;
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--ink-inverse);
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       font-size: 12.5px;
@@ -985,6 +1066,7 @@
       <button type="button" class="eval-trigger" id="openEvalBtn" title="View full 8-category Arena benchmark report">
         Arena eval: —
       </button>
+      <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Switch to light theme" title="Switch to light theme"></button>
       <button type="button" class="btn btn-ink" id="openLiveBtn">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         Analyze live thread
@@ -1338,7 +1420,7 @@
       el.innerHTML = list.map((r) => {
         const a = r.analysis;
         const u = a.deterministic_signals.urgency_score;
-        const barColor = u >= 75 ? "#C81E2C" : u >= 50 ? "#A16207" : u >= 25 ? "#475569" : "#D6D3D1";
+        const barColor = u >= 75 ? "var(--crimson)" : u >= 50 ? "var(--amber)" : u >= 25 ? "var(--slate)" : "var(--border-hover)";
         const resolved = r.status === "rescued" || r.status === "archived";
         const isHighRisk = a.is_stalled && (a.severity === "critical" || a.severity === "high");
         const isSelected = !state.liveRow && state.selectedId === r.deal_id;
@@ -1716,6 +1798,25 @@
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderQueue();
+    });
+
+    // Theme toggle (Warm Obsidian Dark default / OVO Paper Light)
+    const SUN_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const MOON_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeToggleBtn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+      const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+      themeToggleBtn.setAttribute("aria-label", label);
+      themeToggleBtn.setAttribute("title", label);
+      try { localStorage.setItem("ovo_theme", theme); } catch (e) {}
+    }
+    applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+    themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
     });
 
     // Modals
