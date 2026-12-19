@@ -3,667 +3,1197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OVO Rescue — Track 3 AI Teammate</title>
+  <title>OVO Rescue — Track 3 Deal Recovery Desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C81E2C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='20' fill='white'%3Eo%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-subtle: #fafbfc;
-      --border: #e4e7ec;
-      --border-strong: #d0d5dd;
-      --text: #101828;
-      --text-secondary: #475467;
-      --text-muted: #667085;
-      --primary: #111827;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --warn: #d97706;
-      --warn-soft: #fffbeb;
-      --ok: #059669;
-      --ok-soft: #ecfdf5;
-      --purple: #6d28d9;
-      --purple-soft: #f5f3ff;
-      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-      --shadow-lg: 0 20px 40px rgba(16, 24, 40, 0.14);
-      --radius: 10px;
+      --canvas: #FAF9F7;
+      --surface: #FFFFFF;
+      --surface-muted: #F4F2EE;
+      --border: #E7E5E4;
+      --border-hover: #D6D3D1;
+      --ink: #111111;
+      --ink-secondary: #44403C;
+      --ink-muted: #78716C;
+      --crimson: #C81E2C;
+      --crimson-soft: #FEF2F2;
+      --crimson-border: #FECACA;
+      --amber: #A16207;
+      --amber-soft: #FEFCE8;
+      --amber-border: #FEF08A;
+      --emerald: #0F6E56;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --slate: #475569;
+      --slate-soft: #F1F5F9;
+      --slate-border: #CBD5E1;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-modal: 0 24px 64px rgba(17, 17, 17, 0.16);
     }
 
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--ink);
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top bar */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Editorial Top Bar */
     .topbar {
-      height: 58px;
+      height: 60px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0 20px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
-    .brand {
+    .topbar .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+    .wordmark {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      color: var(--crimson);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hover);
+      align-self: center;
+    }
+    .product-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .track-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: -0.02em;
-    }
-    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.015em; }
-    .brand-sub { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
 
-    .pill {
+    .telemetry-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 7px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
+      background: var(--canvas);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
       white-space: nowrap;
     }
-    .pill .dot {
-      width: 7px;
-      height: 7px;
+    .telemetry-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--ok);
-    }
-    .pill-eval {
-      background: var(--ok-soft);
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-    .pill-model {
-      background: var(--accent-soft);
-      border-color: #bfdbfe;
-      color: #1e40af;
+      background: var(--emerald);
+      flex-shrink: 0;
     }
 
-    button, .btn {
-      font: inherit;
-      font-weight: 600;
-      font-size: 12.5px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      padding: 6px 12px;
-      cursor: pointer;
+    .eval-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.12s ease;
-    }
-    button:hover { background: var(--surface-subtle); border-color: #98a2b3; }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: #1f2937; border-color: #1f2937; }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .btn-accent:hover { background: #1d4ed8; }
-    .btn-ok { background: var(--ok-soft); border-color: #6ee7b7; color: #065f46; }
-    .btn-ok:hover { background: #d1fae5; }
-    .btn-danger { background: var(--danger-soft); border-color: #fecaca; color: #991b1b; }
-    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
-    .btn-active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-active:hover { background: #1f2937; color: #fff; }
-
-    .container { max-width: 1480px; margin: 0 auto; padding: 14px 20px 20px; }
-
-    /* KPI row */
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 24px; font-weight: 750; letter-spacing: -0.025em; margin-top: 3px; }
-    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .kpi-risk .kpi-value { color: var(--danger); }
-    .kpi-eval .kpi-value { color: var(--ok); }
-
-    /* Filter bar */
-    .filters {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-    .cat-pills { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; min-width: 240px; }
-    .cat-pill {
-      padding: 4px 9px;
-      font-size: 11.5px;
-      font-weight: 600;
+      gap: 7px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-    .cat-pill:hover { background: var(--surface-subtle); }
-    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .filter-input, .filter-select {
-      font: inherit;
-      font-size: 12.5px;
-      padding: 5px 9px;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      background: var(--surface);
-      color: var(--text);
-    }
-    .filter-input { width: 190px; }
-    .toggle-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
-      color: var(--text-secondary);
       cursor: pointer;
-      padding: 3px 6px;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .eval-trigger:hover {
+      border-color: var(--emerald);
+      background: #D1FAE5;
     }
 
-    /* Main split view */
-    .workspace {
-      display: grid;
-      grid-template-columns: 370px minmax(0, 1fr);
-      gap: 12px;
-      height: calc(100vh - 216px);
-      min-height: 540px;
+    .btn {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hover);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
     }
-    .pane {
+    .btn:hover { background: var(--surface-muted); border-color: #A8A29E; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .btn-ink:hover { background: #292524; border-color: #292524; }
+    .btn-rescue {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+    .btn-rescue:hover { background: #D1FAE5; border-color: var(--emerald); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover { background: var(--surface-muted); border-color: transparent; color: var(--ink); }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 24px 20px;
+    }
+
+    /* Executive KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
-    .queue-header {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .kpi-card.clickable:hover { border-color: var(--ink); }
+    .kpi-label {
       font-size: 12px;
-      font-weight: 650;
-      color: var(--text-secondary);
+      font-weight: 500;
+      color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface-subtle);
+      gap: 8px;
+    }
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+    .kpi-value.risk { color: var(--crimson); }
+    .kpi-value.verified { color: var(--emerald); }
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .recovery-track {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--surface-muted);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .recovery-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Filter Bar — clean 2-row layout so no category pill clips at 1440px */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .filter-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active { background: var(--ink); color: #FFFFFF; }
+
+    .cat-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+    .cat-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .cat-chip:hover { border-color: var(--border-hover); color: var(--ink); }
+    .cat-chip.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .cat-chip .cnt {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+      margin-left: 3px;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .field-select,
+    .field-search {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+    }
+    .field-search { width: 188px; }
+    .field-search:focus, .field-select:focus {
+      background: var(--surface);
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    /* Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 388px minmax(0, 1fr);
+      gap: 14px;
+      height: calc(100vh - 284px);
+      min-height: 540px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .queue-head {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--canvas);
+    }
+    .queue-head-title {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .mono-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
     }
     .queue-list {
       overflow-y: auto;
       flex: 1;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--canvas);
     }
-    .deal-row {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+
+    /* Editorial Deal Card — echoes OVO Hack 48 selected track border */
+    .deal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
       cursor: pointer;
-      transition: background 0.1s ease;
+      transition: border-color 0.12s ease, background 0.12s ease;
     }
-    .deal-row:hover { background: var(--surface-subtle); }
-    .deal-row.selected { background: var(--accent-soft); border-left: 3px solid var(--accent); padding-left: 11px; }
-    .deal-row.resolved { opacity: 0.62; }
-    .deal-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .deal-brand { font-weight: 700; font-size: 13.5px; color: var(--text); }
-    .deal-value { font-weight: 750; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
-    .deal-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; display: flex; justify-content: space-between; }
-    .deal-tags { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: 0.01em;
+    .deal-card:hover { border-color: var(--border-hover); }
+    .deal-card.selected {
+      border: 1.5px solid var(--ink);
+      padding: 11.5px 12.5px;
+      background: #FFFFFF;
     }
-    .badge-red { background: var(--danger-soft); color: #b91c1c; border: 1px solid #fecaca; }
-    .badge-amber { background: var(--warn-soft); color: #b45309; border: 1px solid #fde68a; }
-    .badge-blue { background: var(--accent-soft); color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid #ddd6fe; }
-    .badge-green { background: var(--ok-soft); color: #047857; border: 1px solid #a7f3d0; }
-    .badge-gray { background: #f2f4f7; color: #344054; border: 1px solid #d0d5dd; }
-
-    .urgency-bar {
-      height: 4px;
-      background: #eaecf0;
-      border-radius: 99px;
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .urgency-fill { height: 100%; border-radius: 99px; }
-
-    /* Detail pane */
-    .detail-scroll { overflow-y: auto; flex: 1; padding: 18px 20px 26px; }
-    .detail-header {
+    .deal-card.resolved { opacity: 0.58; }
+    .deal-card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
-      padding-bottom: 14px;
+      gap: 10px;
+    }
+    .deal-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+    .avatar.risk {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+    .deal-brand {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deal-creator {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deal-amount {
+      font-weight: 700;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .deal-card-bottom {
+      margin-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .deal-silence {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .deal-silence.urgent { color: var(--crimson); font-weight: 600; }
+    .urgency-line {
+      height: 3px;
+      background: var(--surface-muted);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .urgency-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* Status & Category Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag-crimson { background: var(--crimson-soft); color: var(--crimson); border-color: var(--crimson-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-slate { background: var(--slate-soft); color: var(--slate); border-color: var(--slate-border); }
+    .tag-stone { background: var(--surface-muted); color: var(--ink-secondary); border-color: var(--border); }
+    .tag-ink { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    /* Right Rescue Desk */
+    .desk-scroll {
+      overflow-y: auto;
+      flex: 1;
+      padding: 22px 24px 28px;
+    }
+    .desk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
-    .detail-title { font-size: 19px; font-weight: 750; letter-spacing: -0.02em; margin: 0; }
-    .detail-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
-    .detail-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-    .stat-strip {
+    .desk-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+    .desk-meta-row {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .desk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .metric-strip {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
-    .stat-box {
+    .metric-cell {
+      background: var(--canvas);
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
     }
-    .stat-box .k { font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; }
-    .stat-box .v { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .metric-cell .lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .metric-cell .val {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .mini-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 99px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 99px;
+    }
 
-    .summary-callout {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 8px;
-      background: #f8fafc;
+    /* Diagnosis Callout */
+    .diagnosis-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--canvas);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      font-size: 13.5px;
+      border-left: 3px solid var(--ink);
+    }
+    .diagnosis-box.critical { border-left-color: var(--crimson); }
+    .diagnosis-box.healthy { border-left-color: var(--emerald); }
+    .diagnosis-primary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 78ch;
+    }
+    .diagnosis-next {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      max-width: 78ch;
     }
 
-    /* Hybrid transparency grid */
-    .hybrid-grid {
+    /* Hybrid Audit Grid */
+    .section-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-top: 14px;
     }
-    .card {
+    .audit-card {
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
       background: var(--surface);
     }
-    .card-title {
-      font-size: 11.5px;
-      font-weight: 750;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
+    .audit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .audit-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 5px 10px;
+      font-size: 12.5px;
+    }
+    .kv-grid .k { color: var(--ink-muted); }
+    .kv-grid .v { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .flag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .ai-reasoning {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .evidence-quote {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      border-left: 2px solid var(--crimson);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    /* Rescue Composer */
+    .composer-card {
+      margin-top: 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      background: var(--surface);
+    }
+    .composer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .composer-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .composer-subject {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      margin-bottom: 8px;
+    }
+    .composer-body {
+      width: 100%;
+      min-height: 148px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      resize: vertical;
+    }
+    .composer-subject:focus, .composer-body:focus {
+      background: var(--surface);
+      border-color: var(--ink);
+      outline: none;
+    }
+    .plan-b-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      border: 1px dashed var(--border-hover);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Email Thread Timeline */
+    .timeline-section { margin-top: 18px; }
+    .timeline-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 9px;
     }
-    .kv-list { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 12.5px; }
-    .kv-list .k { color: var(--text-muted); font-weight: 600; }
-    .kv-list .v { font-weight: 650; color: var(--text); }
-    .flag-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-    .quote {
-      margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      background: #f9fafb;
-      border-left: 2px solid var(--accent);
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
-
-    /* Rescue draft card */
-    .draft-card {
-      margin-top: 14px;
-      border: 1px solid #bfdbfe;
-      background: #f8fbff;
-      border-radius: 9px;
-      padding: 14px;
-    }
-    .draft-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .tone-group { display: flex; gap: 5px; flex-wrap: wrap; }
-    .draft-subject {
-      width: 100%;
-      font: inherit;
-      font-weight: 650;
-      padding: 7px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      margin-bottom: 8px;
-    }
-    .draft-body {
-      width: 100%;
-      min-height: 138px;
-      font: inherit;
-      font-size: 13px;
-      line-height: 1.5;
-      padding: 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      resize: vertical;
-    }
-    .plan-b {
-      margin-top: 9px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      background: #fff;
-      border: 1px dashed var(--border-strong);
-      border-radius: 7px;
-      padding: 7px 10px;
-    }
-
-    /* Thread timeline */
-    .timeline { margin-top: 14px; }
-    .msg {
+    .timeline-item {
+      display: block;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
       margin-bottom: 8px;
       background: var(--surface);
     }
-    .msg-brand { border-left: 3px solid var(--warn); }
-    .msg-tm { border-left: 3px solid var(--accent); background: #fcfdff; }
-    .msg-creator { border-left: 3px solid var(--purple); }
-    .msg-head {
+    .timeline-item.brand { border-left: 3px solid var(--amber); }
+    .timeline-item.tm { border-left: 3px solid var(--ink); background: var(--canvas); }
+    .timeline-item.creator { border-left: 3px solid var(--emerald); }
+    .timeline-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      margin-bottom: 6px;
       font-size: 12px;
-      margin-bottom: 5px;
     }
-    .msg-body { font-size: 13px; color: #1f2937; white-space: pre-wrap; }
+    .timeline-sender { font-weight: 600; color: var(--ink); }
+    .timeline-email { color: var(--ink-muted); font-size: 11.5px; }
+    .timeline-body {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+      max-width: 78ch;
+    }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 24, 40, 0.48);
+      background: rgba(17, 17, 17, 0.44);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 50;
       padding: 20px;
+      z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 680px;
+      max-width: 690px;
       background: var(--surface);
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
     }
     .modal-head {
-      padding: 14px 18px;
+      padding: 15px 20px;
       border-bottom: 1px solid var(--border);
+      background: var(--canvas);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface-subtle);
+      gap: 12px;
     }
-    .modal-body { padding: 16px 18px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
-    .field label { display: block; font-size: 11.5px; font-weight: 650; color: var(--text-secondary); margin-bottom: 4px; }
-    .field input, .field textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 13px;
-      padding: 7px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
     }
-    .field textarea { min-height: 185px; resize: vertical; }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
     .modal-foot {
-      padding: 12px 18px;
+      padding: 12px 20px;
       border-top: 1px solid var(--border);
+      background: var(--canvas);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface-subtle);
+      gap: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      background: var(--surface);
+      border-color: var(--ink);
+      outline: none;
+    }
+    .form-field textarea {
+      min-height: 190px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* Benchmark Table */
+    .bench-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .bench-stat {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: var(--canvas);
+    }
+    .bench-stat .lbl { font-size: 11px; color: var(--ink-muted); }
+    .bench-stat .val {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-top: 2px;
+    }
+    table.bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .bench-table th,
+    .bench-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bench-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--canvas);
+    }
+    .bench-table td.num,
+    .bench-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--primary);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 8px;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-modal);
       display: none;
-      z-index: 80;
+      z-index: 90;
     }
     .toast.show { display: block; }
-    .empty { padding: 40px 20px; text-align: center; color: var(--text-muted); }
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .error-inline {
+      color: var(--crimson);
+      font-size: 12px;
+      font-weight: 500;
+    }
 
-    @media (max-width: 1060px) {
-      .kpis { grid-template-columns: repeat(2, 1fr); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 330px minmax(0, 1fr); }
+      .track-tag { display: none; }
+    }
+    @media (max-width: 960px) {
       .workspace { grid-template-columns: 1fr; height: auto; }
-      .hybrid-grid { grid-template-columns: 1fr; }
-      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .queue-list { max-height: 360px; }
+      .section-grid { grid-template-columns: 1fr; }
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
+      .bench-summary { grid-template-columns: repeat(2, 1fr); }
+      .telemetry-chip { display: none; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 12px 14px; }
+      .topbar { padding: 0 14px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .desk-header { flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="logo">OR</div>
-      <div>
-        <span class="brand-title">OVO Rescue</span>
-        <span class="brand-sub">Track 3 · Rescue the Stalled Deal</span>
-      </div>
+      <span class="wordmark">ovo talent.</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="product-name">OVO Rescue</span>
+      <span class="track-tag">Track 3 / Rescue the stalled deal</span>
     </div>
     <div class="topbar-right">
-      <span class="pill pill-model" id="modelPill"><span class="dot"></span> Loading model…</span>
-      <span class="pill pill-eval" id="evalPill">Arena Eval: —</span>
-      <button class="btn-primary" id="openModalBtn">+ Analyze Live Thread</button>
+      <span class="telemetry-chip" id="modelChip">
+        <span class="telemetry-dot"></span>
+        <span>Connecting...</span>
+      </span>
+      <button type="button" class="eval-trigger" id="openEvalBtn" title="View full 8-category Arena benchmark report">
+        Arena eval: —
+      </button>
+      <button type="button" class="btn btn-ink" id="openLiveBtn">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Analyze live thread
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="kpis">
-      <div class="kpi kpi-risk">
-        <div class="kpi-label">Revenue at Risk</div>
-        <div class="kpi-value" id="kpiRisk">$0</div>
-        <div class="kpi-sub" id="kpiPipeline">of $0 active pipeline</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Open Stalled Deals</div>
+  <main class="shell">
+    <section class="kpi-grid" aria-label="Pipeline recovery metrics">
+      <article class="kpi-card">
+        <div class="kpi-label">
+          <span>Revenue at risk</span>
+          <span class="mono-meta" id="kpiRecoverable">Est. recoverable —</span>
+        </div>
+        <div class="kpi-value risk" id="kpiRisk">$0</div>
+        <div class="recovery-track" aria-hidden="true"><div class="recovery-fill" id="recoveryBar" style="width: 0%;"></div></div>
+        <div class="kpi-foot">
+          <span id="kpiPipeline">of $0 active pipeline</span>
+          <span class="mono-meta" id="kpiAvgProb">avg prob —</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label"><span>Open stalled deals</span></div>
         <div class="kpi-value" id="kpiStalled">0</div>
-        <div class="kpi-sub" id="kpiAvgProb">avg rescue probability —</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Critical / High Priority</div>
+        <div class="kpi-foot">
+          <span id="kpiWaitingSplit">Waiting: —</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label"><span>Critical and high priority</span></div>
         <div class="kpi-value" id="kpiCritical">0</div>
-        <div class="kpi-sub">sorted by urgency score × value</div>
-      </div>
-      <div class="kpi kpi-eval">
-        <div class="kpi-label">Arena Eval Accuracy</div>
-        <div class="kpi-value" id="kpiEval">—</div>
-        <div class="kpi-sub" id="kpiEvalSub">hybrid rules + LLM benchmark</div>
-      </div>
+        <div class="kpi-foot">
+          <span id="kpiAvgSilent">Average silence: —</span>
+        </div>
+      </article>
+
+      <article class="kpi-card clickable" id="kpiEvalCard" role="button" tabindex="0" aria-label="Open Arena evaluation report">
+        <div class="kpi-label">
+          <span>Arena eval accuracy</span>
+          <span class="mono-meta">View report</span>
+        </div>
+        <div class="kpi-value verified" id="kpiEval">—</div>
+        <div class="kpi-foot">
+          <span id="kpiEvalSub">Synthetic 24-deal benchmark</span>
+        </div>
+      </article>
     </section>
 
-    <section class="filters">
-      <label class="toggle-label">
-        <input type="checkbox" id="stalledOnlyToggle" />
-        Stalled only
-      </label>
-      <div class="cat-pills" id="catPills"></div>
-      <select class="filter-select" id="waitingFilter">
-        <option value="all">Waiting on: All</option>
-        <option value="brand">Waiting on: Brand</option>
-        <option value="creator">Waiting on: Creator</option>
-        <option value="talent_manager">Waiting on: Talent Mgr</option>
-        <option value="none">Waiting on: None</option>
-      </select>
-      <input class="filter-input" id="searchInput" type="search" placeholder="Search brand or creator…" />
+    <section class="filter-bar" aria-label="Filter deals">
+      <div class="filter-row-top">
+        <div class="segmented" role="tablist" aria-label="Deal status filter">
+          <button type="button" class="seg-btn active" data-tab="all" role="tab">All</button>
+          <button type="button" class="seg-btn" data-tab="stalled" role="tab">Stalled</button>
+          <button type="button" class="seg-btn" data-tab="rescued" role="tab">Rescued</button>
+        </div>
+
+        <div class="filter-controls">
+          <select class="field-select" id="waitingFilter" aria-label="Filter by who is holding the ball">
+            <option value="all">Waiting on: anyone</option>
+            <option value="brand">Waiting on: brand</option>
+            <option value="creator">Waiting on: creator</option>
+            <option value="talent_manager">Waiting on: manager</option>
+            <option value="none">Waiting on: none</option>
+          </select>
+          <input class="field-search" id="searchInput" type="search" placeholder="Search brand or creator (/)" aria-label="Search deals" />
+        </div>
+      </div>
+
+      <div class="cat-strip" id="catStrip"></div>
     </section>
 
     <section class="workspace">
-      <aside class="pane">
-        <div class="queue-header">
-          <span>Prioritized Rescue Queue</span>
-          <span id="queueCount">0 deals</span>
+      <aside class="panel" aria-label="Prioritized rescue queue">
+        <div class="queue-head">
+          <span class="queue-head-title">Rescue queue</span>
+          <span class="mono-meta" id="queueCount">0 deals</span>
         </div>
         <div class="queue-list" id="queueList">
-          <div class="empty">Loading deals…</div>
+          <div class="empty-state">Loading deal threads...</div>
         </div>
       </aside>
-      <section class="pane">
-        <div class="detail-scroll" id="detailPane">
-          <div class="empty">Select a deal from the queue or click <strong>+ Analyze Live Thread</strong>.</div>
+
+      <section class="panel" aria-label="Deal diagnosis and rescue composer">
+        <div class="desk-scroll" id="deskPane">
+          <div class="empty-state">Select a deal from the queue or click <strong>Analyze live thread</strong> to diagnose a new email chain.</div>
         </div>
       </section>
     </section>
   </main>
 
-  <!-- Analyze Live Thread Modal -->
-  <div class="modal-backdrop" id="analyzeModal">
+  <!-- Live Thread Analysis Modal -->
+  <div class="modal-backdrop" id="liveModal" role="dialog" aria-modal="true" aria-labelledby="liveModalTitle">
     <div class="modal">
       <div class="modal-head">
-        <strong>Analyze Live Email Thread</strong>
-        <button class="btn-sm" id="closeModalBtn">Close</button>
+        <div>
+          <h2 class="modal-title" id="liveModalTitle">Analyze live email thread</h2>
+          <div class="mono-meta">Runs deterministic rules + Adaption AI in real time</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeLiveBtn">Close</button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
-          <div class="field">
-            <label>Brand Name</label>
-            <input id="liveBrand" placeholder="e.g., NovaFit Apparel" />
+          <div class="form-field">
+            <label for="liveBrand">Brand name</label>
+            <input id="liveBrand" placeholder="NovaFit Active" />
           </div>
-          <div class="field">
-            <label>Creator Name</label>
+          <div class="form-field">
+            <label for="liveCreator">Creator name</label>
             <input id="liveCreator" value="Maya Lin" />
           </div>
-          <div class="field">
-            <label>Creator Min Rate (USD)</label>
-            <input id="liveMinRate" type="number" value="12000" />
+          <div class="form-field">
+            <label for="liveMinRate">Creator minimum rate (USD)</label>
+            <input id="liveMinRate" type="number" value="12000" min="0" />
           </div>
-          <div class="field">
-            <label>Offered Budget (USD)</label>
-            <input id="liveBudget" type="number" placeholder="e.g., 14500" />
+          <div class="form-field">
+            <label for="liveBudget">Offered budget (USD)</label>
+            <input id="liveBudget" type="number" placeholder="13500" min="0" />
           </div>
         </div>
-        <div class="field">
-          <label>Paste Raw Email Thread (separate emails with <code>---</code>)</label>
-          <textarea id="liveRawText" placeholder="From: Sarah <sarah@novafit.test>&#10;Date: 2026-12-08&#10;Subject: NovaFit x Maya&#10;&#10;Hey Jordan, love Maya's content..."></textarea>
+        <div class="form-field">
+          <label for="liveRawText">Email thread text (separate emails with <code>---</code>)</label>
+          <textarea id="liveRawText" placeholder="From: Sarah Chen <sarah@novafit.test>&#10;Date: 2026-12-08&#10;Subject: NovaFit x Maya Lin&#10;&#10;Paste the conversation here..."></textarea>
         </div>
       </div>
       <div class="modal-foot">
-        <button id="loadSampleBtn">Load Sample Unseen Thread</button>
-        <div style="display:flex; gap:8px;">
-          <span id="liveError" style="color:var(--danger); font-size:12px; align-self:center;"></span>
-          <button class="btn-accent" id="runLiveAnalyzeBtn">Run Hybrid Analysis</button>
+        <button type="button" class="btn btn-sm" id="loadSampleBtn">Load sample unseen thread</button>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="error-inline" id="liveError"></span>
+          <button type="button" class="btn btn-ink" id="runLiveBtn">Run hybrid analysis</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Arena Evaluation Benchmark Modal -->
+  <div class="modal-backdrop" id="evalModal" role="dialog" aria-modal="true" aria-labelledby="evalModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="evalModalTitle">Arena evaluation report</h2>
+          <div class="mono-meta" id="evalModalMeta">arena/eval_report.json</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeEvalBtn">Close</button>
+      </div>
+      <div class="modal-body" id="evalModalBody">
+        <div class="empty-state">No evaluation report found. Run <code>uv run ovo-rescue eval</code>.</div>
+      </div>
+      <div class="modal-foot">
+        <span class="mono-meta">Evaluated on 24 curated synthetic OVO Talent threads</span>
+        <button type="button" class="btn btn-ink btn-sm" id="doneEvalBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const CAT_LABELS = {
-      all: "All",
-      usage_rights_exclusivity_friction: "Usage & Exclusivity",
-      budget_scope_mismatch: "Budget vs Scope",
-      brand_approval_bottleneck: "Brand Approval",
-      brand_ghosting_post_pitch: "Brand Ghosting",
-      creator_bottleneck: "Creator Bottleneck",
-      payment_contract_terms_blocker: "Payment & Terms",
-      active_healthy: "Active / Healthy",
-      walk_away_or_scam: "Walk Away / Scam",
+      all: "All categories",
+      usage_rights_exclusivity_friction: "Usage & exclusivity",
+      budget_scope_mismatch: "Budget vs scope",
+      brand_approval_bottleneck: "Brand approval",
+      brand_ghosting_post_pitch: "Brand ghosting",
+      creator_bottleneck: "Creator bottleneck",
+      payment_contract_terms_blocker: "Payment & terms",
+      active_healthy: "Active healthy",
+      walk_away_or_scam: "Walk away / scam",
     };
 
-    const CAT_BADGE = {
-      usage_rights_exclusivity_friction: "badge-red",
-      budget_scope_mismatch: "badge-amber",
-      brand_approval_bottleneck: "badge-blue",
-      brand_ghosting_post_pitch: "badge-purple",
-      creator_bottleneck: "badge-amber",
-      payment_contract_terms_blocker: "badge-red",
-      active_healthy: "badge-green",
-      walk_away_or_scam: "badge-gray",
+    const CAT_SHORT = {
+      usage_rights_exclusivity_friction: "Usage & exclusivity",
+      budget_scope_mismatch: "Budget gap",
+      brand_approval_bottleneck: "Brand approval",
+      brand_ghosting_post_pitch: "Ghosting",
+      creator_bottleneck: "Creator delay",
+      payment_contract_terms_blocker: "Payment terms",
+      active_healthy: "Healthy",
+      walk_away_or_scam: "Walk away / scam",
     };
 
-    const SEV_BADGE = {
-      critical: "badge-red",
-      high: "badge-amber",
-      medium: "badge-blue",
-      low: "badge-gray",
-      none: "badge-green",
+    const CAT_TAG_CLASS = {
+      usage_rights_exclusivity_friction: "tag-crimson",
+      budget_scope_mismatch: "tag-amber",
+      brand_approval_bottleneck: "tag-slate",
+      brand_ghosting_post_pitch: "tag-amber",
+      creator_bottleneck: "tag-slate",
+      payment_contract_terms_blocker: "tag-crimson",
+      active_healthy: "tag-emerald",
+      walk_away_or_scam: "tag-stone",
     };
 
-    let state = {
+    const SEV_TAG_CLASS = {
+      critical: "tag-crimson",
+      high: "tag-amber",
+      medium: "tag-slate",
+      low: "tag-stone",
+      none: "tag-emerald",
+    };
+
+    const state = {
       dashboard: null,
       deals: [],
       selectedId: null,
       liveRow: null,
+      statusTab: "all",
       category: "all",
       waitingOn: "all",
-      stalledOnly: false,
       search: "",
       activeTone: "default",
     };
@@ -675,11 +1205,19 @@
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
 
+    const initials = (name) => String(name || "?")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join("") || "?";
+
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     async function loadDashboard() {
@@ -690,41 +1228,78 @@
       if (!state.selectedId && state.deals.length > 0) {
         state.selectedId = state.deals[0].deal_id;
       }
-      renderHeaderAndKPIs();
-      renderCategoryPills();
+      renderKPIs();
+      renderCategoryStrip();
       renderQueue();
-      renderDetail();
+      renderDesk();
+      renderEvalModal();
     }
 
-    function renderHeaderAndKPIs() {
+    function renderKPIs() {
       const d = state.dashboard;
       if (!d) return;
-      document.getElementById("modelPill").innerHTML = `<span class="dot"></span>${esc(d.provider)} / ${esc(d.model)}`;
+      document.getElementById("modelChip").innerHTML =
+        `<span class="telemetry-dot"></span><span>${esc(d.provider)} / ${esc(d.model)}</span>`;
+
       document.getElementById("kpiRisk").textContent = fmtUSD(d.kpis.revenue_at_risk_usd);
       document.getElementById("kpiPipeline").textContent = `of ${fmtUSD(d.kpis.total_pipeline_usd)} active pipeline`;
       document.getElementById("kpiStalled").textContent = d.kpis.stalled_count;
-      document.getElementById("kpiAvgProb").textContent = `avg rescue probability ${Math.round(d.kpis.avg_rescue_prob * 100)}%`;
       document.getElementById("kpiCritical").textContent = d.kpis.critical_high_count;
+      document.getElementById("kpiAvgProb").textContent = `avg prob ${Math.round(d.kpis.avg_rescue_prob * 100)}%`;
 
-      if (d.eval_report) {
-        const catPct = (d.eval_report.category_accuracy * 100).toFixed(1);
-        const binPct = (d.eval_report.stalled_binary_accuracy * 100).toFixed(1);
-        document.getElementById("evalPill").textContent = `Arena Eval: ${catPct}% cat · ${binPct}% stalled`;
+      const openStalled = state.deals.filter((r) => r.analysis.is_stalled && r.status !== "rescued" && r.status !== "archived");
+      const recoverable = openStalled.reduce(
+        (acc, r) => acc + r.analysis.estimated_deal_value_usd * r.analysis.rescue_probability,
+        0
+      );
+      const recoverPct = d.kpis.revenue_at_risk_usd > 0
+        ? Math.min(100, Math.round((recoverable / d.kpis.revenue_at_risk_usd) * 100))
+        : 0;
+      document.getElementById("kpiRecoverable").textContent = `Est. ${fmtUSD(recoverable)} recoverable`;
+      document.getElementById("recoveryBar").style.width = `${recoverPct}%`;
+
+      const waitCounts = { brand: 0, creator: 0, talent_manager: 0 };
+      let silenceSum = 0;
+      for (const r of openStalled) {
+        const w = r.analysis.waiting_on;
+        if (w in waitCounts) waitCounts[w] += 1;
+        silenceSum += r.analysis.days_since_last_message;
+      }
+      document.getElementById("kpiWaitingSplit").textContent =
+        `Brand ${waitCounts.brand} / Creator ${waitCounts.creator} / Manager ${waitCounts.talent_manager}`;
+      const avgSilent = openStalled.length ? (silenceSum / openStalled.length).toFixed(1) : "0.0";
+      document.getElementById("kpiAvgSilent").textContent = `Average silence: ${avgSilent} days`;
+
+      const ev = d.eval_report;
+      if (ev) {
+        const catPct = (ev.category_accuracy * 100).toFixed(1);
+        document.getElementById("openEvalBtn").textContent = `Arena eval: ${catPct}%`;
         document.getElementById("kpiEval").textContent = `${catPct}%`;
         document.getElementById("kpiEvalSub").textContent =
-          `${binPct}% binary F1 ${d.eval_report.stalled_binary_f1.toFixed(2)} · n=${d.eval_report.total_cases}`;
+          `Macro F1 ${ev.category_macro_f1.toFixed(2)}, ${ev.mismatches.length} mismatches, n=${ev.total_cases}`;
       }
     }
 
-    function renderCategoryPills() {
-      const wrap = document.getElementById("catPills");
-      wrap.innerHTML = Object.entries(CAT_LABELS)
-        .map(([k, label]) => `<button class="cat-pill ${state.category === k ? "active" : ""}" data-cat="${k}">${esc(label)}</button>`)
+    function renderCategoryStrip() {
+      const counts = { all: state.deals.length };
+      for (const r of state.deals) {
+        const c = r.analysis.stall_category;
+        counts[c] = (counts[c] || 0) + 1;
+      }
+      const strip = document.getElementById("catStrip");
+      strip.innerHTML = Object.entries(CAT_LABELS)
+        .filter(([k]) => k === "all" || counts[k])
+        .map(([k, label]) => `
+          <button type="button" class="cat-chip ${state.category === k ? "active" : ""}" data-cat="${k}">
+            ${esc(label)}<span class="cnt">${counts[k] || 0}</span>
+          </button>
+        `)
         .join("");
-      wrap.querySelectorAll(".cat-pill").forEach((btn) => {
+
+      strip.querySelectorAll(".cat-chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.category = btn.dataset.cat;
-          renderCategoryPills();
+          renderCategoryStrip();
           renderQueue();
         });
       });
@@ -734,7 +1309,8 @@
       const q = state.search.trim().toLowerCase();
       return state.deals.filter((r) => {
         const a = r.analysis;
-        if (state.stalledOnly && !a.is_stalled) return false;
+        if (state.statusTab === "stalled" && (!a.is_stalled || r.status === "rescued" || r.status === "archived")) return false;
+        if (state.statusTab === "rescued" && r.status !== "rescued") return false;
         if (state.category !== "all" && a.stall_category !== state.category) return false;
         if (state.waitingOn !== "all" && a.waiting_on !== state.waitingOn) return false;
         if (q) {
@@ -747,47 +1323,67 @@
 
     function renderQueue() {
       const list = filteredDeals();
+      if (!state.liveRow && list.length > 0 && !list.some((r) => r.deal_id === state.selectedId)) {
+        state.selectedId = list[0].deal_id;
+        state.activeTone = "default";
+        renderDesk();
+      }
       document.getElementById("queueCount").textContent = `${list.length} deal${list.length === 1 ? "" : "s"}`;
       const el = document.getElementById("queueList");
       if (list.length === 0) {
-        el.innerHTML = `<div class="empty">No deals match your filters.</div>`;
+        el.innerHTML = `<div class="empty-state">No deals match these filters. Clear search or switch back to All.</div>`;
         return;
       }
 
       el.innerHTML = list.map((r) => {
         const a = r.analysis;
         const u = a.deterministic_signals.urgency_score;
-        const barColor = u >= 75 ? "#dc2626" : u >= 50 ? "#d97706" : u >= 25 ? "#2563eb" : "#98a2b3";
+        const barColor = u >= 75 ? "#C81E2C" : u >= 50 ? "#A16207" : u >= 25 ? "#475569" : "#D6D3D1";
         const resolved = r.status === "rescued" || r.status === "archived";
-        const statusBadge = r.status !== "open"
-          ? `<span class="badge ${r.status === "rescued" ? "badge-green" : "badge-gray"}">${esc(r.status)}</span>`
+        const isHighRisk = a.is_stalled && (a.severity === "critical" || a.severity === "high");
+        const isSelected = !state.liveRow && state.selectedId === r.deal_id;
+        const statusTag = r.status !== "open"
+          ? `<span class="tag ${r.status === "rescued" ? "tag-emerald" : "tag-stone"}">${esc(r.status)}</span>`
           : "";
+
         return `
-          <div class="deal-row ${state.selectedId === r.deal_id && !state.liveRow ? "selected" : ""} ${resolved ? "resolved" : ""}" data-id="${esc(r.deal_id)}">
-            <div class="deal-row-top">
-              <span class="deal-brand">${esc(a.brand_name)}</span>
-              <span class="deal-value">${fmtUSD(a.estimated_deal_value_usd)}</span>
+          <div class="deal-card ${isSelected ? "selected" : ""} ${resolved ? "resolved" : ""}" data-id="${esc(r.deal_id)}" role="button" tabindex="0">
+            <div class="deal-card-top">
+              <div class="deal-brand-wrap">
+                <div class="avatar ${isHighRisk ? "risk" : ""}">${esc(initials(a.brand_name))}</div>
+                <div style="min-width:0;">
+                  <div class="deal-brand">${esc(a.brand_name)}</div>
+                  <div class="deal-creator">${esc(a.creator_name)} <span class="mono-meta">${esc(r.deal_id)}</span></div>
+                </div>
+              </div>
+              <div class="deal-amount">${fmtUSD(a.estimated_deal_value_usd)}</div>
             </div>
-            <div class="deal-meta">
-              <span>${esc(a.creator_name)} · ${esc(r.deal_id)}</span>
-              <span>${a.days_since_last_message}d silent</span>
+            <div class="deal-card-bottom">
+              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                <span class="tag ${CAT_TAG_CLASS[a.stall_category] || "tag-stone"}">${esc(CAT_SHORT[a.stall_category] || a.stall_category)}</span>
+                ${statusTag}
+              </div>
+              <span class="deal-silence ${a.is_stalled && a.days_since_last_message >= 7 ? "urgent" : ""}">${a.days_since_last_message}d silent</span>
             </div>
-            <div class="deal-tags">
-              <span class="badge ${CAT_BADGE[a.stall_category] || "badge-gray"}">${esc(CAT_LABELS[a.stall_category] || a.stall_category)}</span>
-              ${statusBadge}
-            </div>
-            <div class="urgency-bar"><div class="urgency-fill" style="width:${u}%; background:${barColor};"></div></div>
+            <div class="urgency-line" aria-hidden="true"><div class="urgency-fill" style="width:${u}%; background:${barColor};"></div></div>
           </div>
         `;
       }).join("");
 
-      el.querySelectorAll(".deal-row").forEach((row) => {
-        row.addEventListener("click", () => {
+      el.querySelectorAll(".deal-card").forEach((card) => {
+        const select = () => {
           state.liveRow = null;
-          state.selectedId = row.dataset.id;
+          state.selectedId = card.dataset.id;
           state.activeTone = "default";
           renderQueue();
-          renderDetail();
+          renderDesk();
+        };
+        card.addEventListener("click", select);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            select();
+          }
         });
       });
     }
@@ -797,166 +1393,230 @@
       return state.deals.find((r) => r.deal_id === state.selectedId) || null;
     }
 
-    function renderDetail() {
-      const pane = document.getElementById("detailPane");
+    function renderDesk() {
+      const pane = document.getElementById("deskPane");
       const r = currentRow();
       if (!r) {
-        pane.innerHTML = `<div class="empty">Select a deal from the queue to inspect diagnosis and rescue play.</div>`;
+        pane.innerHTML = `<div class="empty-state">Select a deal from the queue or click <strong>Analyze live thread</strong> to diagnose a new email chain.</div>`;
         return;
       }
 
       const a = r.analysis;
       const sig = a.deterministic_signals;
       const isLive = Boolean(state.liveRow);
-      const redFlags = a.contract_red_flags || [];
-      const scamFlags = sig.scam_indicators || [];
+      const creator = r.deal ? r.deal.creator : null;
       const messages = r.deal ? r.deal.messages : [];
+      const dedupeFlags = (arr) => {
+        const seen = new Set();
+        const out = [];
+        for (const f of arr || []) {
+          const pretty = String(f).replaceAll("_", " ").replace(":", ": ").trim();
+          const key = pretty.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            out.push(pretty);
+          }
+        }
+        return out;
+      };
+      const redFlags = dedupeFlags(a.contract_red_flags || []);
+      const scamFlags = dedupeFlags(sig.scam_indicators || []);
 
-      const statusButtons = isLive
-        ? `<span class="badge badge-blue">Live Unseen Analysis</span><button class="btn-sm" id="backToQueueBtn">Back to Queue</button>`
+      const diagClass = a.stall_category === "active_healthy"
+        ? "healthy"
+        : (a.severity === "critical" || a.severity === "high") ? "critical" : "";
+
+      const actionButtons = isLive
+        ? `<span class="tag tag-ink">Live unseen analysis</span><button type="button" class="btn btn-sm" id="backQueueBtn">Back to queue</button>`
         : `
-          <button class="btn-sm btn-ok" data-status="rescued">Mark Rescued</button>
-          <button class="btn-sm" data-status="snoozed">Snooze</button>
-          <button class="btn-sm" data-status="archived">Archive</button>
-          ${r.status !== "open" ? `<button class="btn-sm" data-status="open">Reopen</button>` : ""}
+          <button type="button" class="btn btn-sm btn-rescue" data-status="rescued">Mark rescued</button>
+          <button type="button" class="btn btn-sm" data-status="snoozed">Snooze</button>
+          <button type="button" class="btn btn-sm" data-status="archived">Archive</button>
+          ${r.status !== "open" ? `<button type="button" class="btn btn-sm btn-ghost" data-status="open">Reopen</button>` : ""}
         `;
 
-      const gapText = sig.rate_card_gap_pct == null
-        ? "—"
+      const gapLabel = sig.rate_card_gap_pct == null
+        ? "Not provided"
         : sig.rate_card_gap_pct > 0
           ? `-${sig.rate_card_gap_pct}% below floor`
           : `+${Math.abs(sig.rate_card_gap_pct)}% above floor`;
 
-      const toneButtons = isLive
-        ? ""
-        : `
-          <div class="tone-group">
-            <button class="btn-sm ${state.activeTone === "default" ? "btn-active" : ""}" data-tone="default">Default</button>
-            <button class="btn-sm ${state.activeTone === "gentle_nudge" ? "btn-active" : ""}" data-tone="gentle_nudge">Gentle Nudge</button>
-            <button class="btn-sm ${state.activeTone === "scope_tradeoff" ? "btn-active" : ""}" data-tone="scope_tradeoff">Scope Trade-off</button>
-            <button class="btn-sm ${state.activeTone === "polite_breakup" ? "btn-active" : ""}" data-tone="polite_breakup">Polite Breakup</button>
-          </div>
-        `;
+      const creatorMetaParts = [];
+      if (creator) {
+        if (creator.handle && creator.handle !== "@creator") creatorMetaParts.push(esc(creator.handle));
+        if (creator.followers > 0) {
+          creatorMetaParts.push(esc(creator.platform));
+          creatorMetaParts.push(`${creator.followers.toLocaleString("en-US")} followers`);
+        }
+        if (creator.min_rate_usd > 0) creatorMetaParts.push(`min ${fmtUSD(creator.min_rate_usd)}`);
+      }
+      const creatorMeta = creatorMetaParts.join(" · ");
+
+      const showToneSwitcher = !isLive && a.stall_category !== "walk_away_or_scam";
+      const toneSwitcher = !showToneSwitcher ? "" : `
+        <div class="segmented" role="group" aria-label="Rescue draft tone">
+          <button type="button" class="seg-btn ${state.activeTone === "default" ? "active" : ""}" data-tone="default">Default</button>
+          <button type="button" class="seg-btn ${state.activeTone === "gentle_nudge" ? "active" : ""}" data-tone="gentle_nudge">Gentle nudge</button>
+          <button type="button" class="seg-btn ${state.activeTone === "scope_tradeoff" ? "active" : ""}" data-tone="scope_tradeoff">Scope trade-off</button>
+          <button type="button" class="seg-btn ${state.activeTone === "polite_breakup" ? "active" : ""}" data-tone="polite_breakup">Polite breakup</button>
+        </div>
+      `;
+
+      const prettyFlag = (f) => f;
 
       pane.innerHTML = `
-        <div class="detail-header">
-          <div>
-            <h1 class="detail-title">${esc(a.brand_name)} × ${esc(a.creator_name)}</h1>
-            <div class="detail-sub">
-              ${esc(r.deal ? r.deal.campaign_title : "Brand Partnership")} ·
-              <span class="badge ${CAT_BADGE[a.stall_category] || "badge-gray"}">${esc(CAT_LABELS[a.stall_category] || a.stall_category)}</span>
-              <span class="badge ${SEV_BADGE[a.severity] || "badge-gray"}" style="margin-left:4px;">${esc(a.severity)}</span>
-              ${!isLive && r.status !== "open" ? `<span class="badge badge-green" style="margin-left:4px;">${esc(r.status)}</span>` : ""}
+        <div class="desk-header">
+          <div style="min-width:0;">
+            <h1 class="desk-title">${esc(a.brand_name)} × ${esc(a.creator_name)}</h1>
+            <div class="desk-meta-row">
+              <span>${esc(r.deal ? r.deal.campaign_title : "Brand partnership")}</span>
+              <span class="tag ${CAT_TAG_CLASS[a.stall_category] || "tag-stone"}">${esc(CAT_LABELS[a.stall_category] || a.stall_category)}</span>
+              <span class="tag ${SEV_TAG_CLASS[a.severity] || "tag-stone"}">${esc(a.severity)}</span>
+              ${!isLive && r.status !== "open" ? `<span class="tag tag-emerald">${esc(r.status)}</span>` : ""}
             </div>
+            ${creatorMeta ? `<div class="mono-meta" style="margin-top:6px;">${creatorMeta}</div>` : ""}
           </div>
-          <div class="detail-actions">${statusButtons}</div>
+          <div class="desk-actions">${actionButtons}</div>
         </div>
 
-        <div class="stat-strip">
-          <div class="stat-box"><div class="k">Deal Value</div><div class="v">${fmtUSD(a.estimated_deal_value_usd)}</div></div>
-          <div class="stat-box"><div class="k">Silent</div><div class="v">${a.days_since_last_message} days</div></div>
-          <div class="stat-box"><div class="k">Waiting On</div><div class="v">${esc(a.waiting_on.replace("_", " "))}</div></div>
-          <div class="stat-box"><div class="k">Rescue Prob.</div><div class="v">${Math.round(a.rescue_probability * 100)}%</div></div>
-          <div class="stat-box"><div class="k">Confidence</div><div class="v">${Math.round(a.confidence * 100)}%</div></div>
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <div class="lbl">Deal value</div>
+            <div class="val">${fmtUSD(a.estimated_deal_value_usd)}</div>
+          </div>
+          <div class="metric-cell">
+            <div class="lbl">Silence</div>
+            <div class="val" style="color:${a.is_stalled && a.days_since_last_message >= 7 ? "var(--crimson)" : "inherit"};">${a.days_since_last_message} days</div>
+          </div>
+          <div class="metric-cell">
+            <div class="lbl">Waiting on</div>
+            <div class="val">${esc(a.waiting_on.replace("_", " "))}</div>
+          </div>
+          <div class="metric-cell">
+            <div class="lbl">Rescue probability</div>
+            <div class="val">${Math.round(a.rescue_probability * 100)}%</div>
+            <div class="mini-bar"><span style="width:${Math.round(a.rescue_probability * 100)}%;"></span></div>
+          </div>
+          <div class="metric-cell">
+            <div class="lbl">Model confidence</div>
+            <div class="val">${Math.round(a.confidence * 100)}%</div>
+          </div>
         </div>
 
-        <div class="summary-callout">
-          <strong>Diagnosis:</strong> ${esc(a.root_cause_summary)}<br />
-          <span style="color:var(--text-secondary); font-size:12.5px;"><strong>Next Step (${esc(a.next_step_owner)} · ${esc(a.suggested_follow_up_timing)}):</strong> ${esc(a.recommended_action)}</span>
+        <div class="diagnosis-box ${diagClass}">
+          <div class="diagnosis-primary">${esc(a.root_cause_summary)}</div>
+          <div class="diagnosis-next">
+            <strong>Next step</strong> (${esc(a.next_step_owner.replace("_", " "))}, ${esc(a.suggested_follow_up_timing)}): ${esc(a.recommended_action)}
+          </div>
         </div>
 
-        <div class="hybrid-grid">
-          <div class="card">
-            <div class="card-title">
-              <span>What Python Rules Caught</span>
-              <span class="badge badge-gray">Urgency ${sig.urgency_score}/100</span>
+        <div class="section-grid">
+          <div class="audit-card">
+            <div class="audit-head">
+              <span class="audit-title">Deterministic Python guardrails</span>
+              <span class="tag ${sig.urgency_score >= 70 ? "tag-crimson" : "tag-stone"}">Urgency ${sig.urgency_score}/100</span>
             </div>
-            <div class="kv-list">
-              <span class="k">Silence duration</span><span class="v">${sig.days_since_last_message} days (${sig.message_count} msgs)</span>
+            <div class="kv-grid">
+              <span class="k">Silence duration</span><span class="v">${sig.days_since_last_message} days (${sig.message_count} messages)</span>
               <span class="k">Last sender</span><span class="v">${esc(sig.last_sender_role.replace("_", " "))}</span>
-              <span class="k">Rate-card gap</span><span class="v">${esc(gapText)}</span>
+              <span class="k">Rate-card gap</span><span class="v">${esc(gapLabel)}</span>
             </div>
-            <div class="flag-list">
-              ${redFlags.length ? redFlags.map((f) => `<span class="badge badge-red">🚩 ${esc(f)}</span>`).join("") : `<span class="badge badge-green">No contract red flags</span>`}
-              ${scamFlags.map((f) => `<span class="badge badge-gray">⚠ ${esc(f)}</span>`).join("")}
+            <div class="flag-row">
+              ${redFlags.length ? redFlags.map((f) => `<span class="tag tag-crimson">${esc(prettyFlag(f))}</span>`).join("") : `<span class="tag tag-emerald">No contract red flags</span>`}
+              ${scamFlags.map((f) => `<span class="tag tag-ink">${esc(prettyFlag(f))}</span>`).join("")}
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-title">
-              <span>What Adaption AI Reasoned</span>
-              <span class="badge badge-blue">${esc(a.model_used)} · ${a.latency_ms}ms</span>
+          <div class="audit-card">
+            <div class="audit-head">
+              <span class="audit-title">Adaption AI reasoning</span>
+              <span class="mono-meta">${esc(a.model_used)} (${a.latency_ms}ms)</span>
             </div>
-            <div style="font-size:12.5px; color:var(--text-secondary);">${esc(a.ai_reasoning)}</div>
-            ${(a.evidence_quotes || []).map((q) => `<div class="quote">“${esc(q)}”</div>`).join("")}
+            <div class="ai-reasoning">${esc(a.ai_reasoning)}</div>
+            ${(a.evidence_quotes || []).map((q) => `<div class="evidence-quote">“${esc(q)}”</div>`).join("")}
           </div>
         </div>
 
-        <div class="draft-card">
-          <div class="draft-toolbar">
+        <div class="composer-card">
+          <div class="composer-head">
             <div>
-              <strong style="font-size:13px;">Ready-to-Send Rescue Draft</strong>
-              <span id="toneNote" style="font-size:11.5px; color:var(--text-muted); margin-left:6px;"></span>
+              <span class="composer-title">Rescue email draft</span>
+              <span class="mono-meta" id="toneMeta" style="margin-left:8px;"></span>
             </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              ${toneButtons}
-              <button class="btn-sm btn-primary" id="copyDraftBtn">Copy Email</button>
+            <div class="composer-actions">
+              ${toneSwitcher}
+              <button type="button" class="btn btn-ink btn-sm" id="copyEmailBtn">Copy email</button>
             </div>
           </div>
-          <input class="draft-subject" id="draftSubject" value="${esc(a.draft_reply_subject)}" />
-          <textarea class="draft-body" id="draftBody">${esc(a.draft_reply_body)}</textarea>
-          <div class="plan-b"><strong>Plan B:</strong> ${esc(a.alternative_angle)}</div>
+          <input class="composer-subject" id="draftSubject" aria-label="Email subject" value="${esc(a.draft_reply_subject)}" />
+          <textarea class="composer-body" id="draftBody" aria-label="Email body">${esc(a.draft_reply_body)}</textarea>
+          <div class="plan-b-box"><strong>Plan B:</strong> ${esc(a.alternative_angle)}</div>
         </div>
 
-        <div class="timeline">
-          <div class="card-title">Email Thread Timeline (${messages.length})</div>
+        <div class="timeline-section">
+          <div class="timeline-head">
+            <span class="audit-title">Email thread (${messages.length})</span>
+            <span class="mono-meta">${esc(r.deal_id)}</span>
+          </div>
           ${messages.map((m) => {
-            const cls = m.sender_role === "brand" ? "msg-brand" : m.sender_role === "creator" ? "msg-creator" : "msg-tm";
-            const badgeCls = m.sender_role === "brand" ? "badge-amber" : m.sender_role === "creator" ? "badge-purple" : "badge-blue";
+            const roleClass = m.sender_role === "brand" ? "brand" : m.sender_role === "creator" ? "creator" : "tm";
+            const badgeClass = m.sender_role === "brand" ? "tag-amber" : m.sender_role === "creator" ? "tag-emerald" : "tag-stone";
             return `
-              <div class="msg ${cls}">
-                <div class="msg-head">
-                  <div>
-                    <span class="badge ${badgeCls}">${esc(m.sender_role.replace("_", " "))}</span>
-                    <strong style="margin-left:6px;">${esc(m.sender_name)}</strong>
-                    <span style="color:var(--text-muted);">&lt;${esc(m.sender_email)}&gt;</span>
+              <article class="timeline-item ${roleClass}">
+                <div class="timeline-meta">
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <span class="tag ${badgeClass}">${esc(m.sender_role.replace("_", " "))}</span>
+                    <span class="timeline-sender">${esc(m.sender_name)}</span>
+                    <span class="timeline-email">${esc(m.sender_email)}</span>
                   </div>
-                  <span style="color:var(--text-muted);">${esc(m.timestamp.slice(0, 10))}</span>
+                  <span class="mono-meta">${esc(m.timestamp.slice(0, 10))}</span>
                 </div>
-                <div class="msg-body">${esc(m.body)}</div>
-              </div>
+                <div class="timeline-body">${esc(m.body)}</div>
+              </article>
             `;
           }).join("")}
         </div>
       `;
 
-      const backBtn = document.getElementById("backToQueueBtn");
+      pane.scrollTop = 0;
+
+      const draftBodyEl = document.getElementById("draftBody");
+      const autoSizeDraft = () => {
+        if (!draftBodyEl) return;
+        draftBodyEl.style.height = "auto";
+        draftBodyEl.style.height = Math.max(150, draftBodyEl.scrollHeight + 4) + "px";
+      };
+      autoSizeDraft();
+      if (draftBodyEl) draftBodyEl.addEventListener("input", autoSizeDraft);
+
+      const backBtn = document.getElementById("backQueueBtn");
       if (backBtn) {
         backBtn.addEventListener("click", () => {
           state.liveRow = null;
           renderQueue();
-          renderDetail();
+          renderDesk();
         });
       }
 
       pane.querySelectorAll("[data-status]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const newStatus = btn.dataset.status;
+          const status = btn.dataset.status;
           await fetch(`/api/deals/${encodeURIComponent(r.deal_id)}/status`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status: newStatus }),
+            body: JSON.stringify({ status }),
           });
-          toast(`Marked ${r.deal_id} as ${newStatus}`);
+          const label = status === "rescued" ? "Marked rescued" : status === "archived" ? "Archived" : status === "snoozed" ? "Snoozed" : "Reopened";
+          toast(`${label}: ${r.deal_id}`);
           await loadDashboard();
         });
       });
 
-      document.getElementById("copyDraftBtn").addEventListener("click", async () => {
+      document.getElementById("copyEmailBtn").addEventListener("click", async () => {
         const subj = document.getElementById("draftSubject").value;
         const body = document.getElementById("draftBody").value;
         await navigator.clipboard.writeText(`Subject: ${subj}\n\n${body}`);
-        toast("Rescue email copied to clipboard");
+        toast("Copied email to clipboard");
       });
 
       pane.querySelectorAll("[data-tone]").forEach((btn) => {
@@ -966,13 +1626,14 @@
             state.activeTone = "default";
             document.getElementById("draftSubject").value = a.draft_reply_subject;
             document.getElementById("draftBody").value = a.draft_reply_body;
-            document.getElementById("toneNote").textContent = "";
-            pane.querySelectorAll("[data-tone]").forEach((b) => b.classList.toggle("btn-active", b.dataset.tone === "default"));
+            autoSizeDraft();
+            document.getElementById("toneMeta").textContent = "";
+            pane.querySelectorAll("[data-tone]").forEach((b) => b.classList.toggle("active", b.dataset.tone === "default"));
             return;
           }
+          const orig = btn.textContent;
           btn.disabled = true;
-          const prevLabel = btn.textContent;
-          btn.textContent = "Generating…";
+          btn.textContent = "Drafting...";
           try {
             const resp = await fetch(`/api/deals/${encodeURIComponent(r.deal_id)}/variant`, {
               method: "POST",
@@ -984,23 +1645,69 @@
             state.activeTone = tone;
             document.getElementById("draftSubject").value = variant.subject;
             document.getElementById("draftBody").value = variant.body;
-            document.getElementById("toneNote").textContent = `${variant.latency_ms}ms · ${variant.model_used}`;
-            pane.querySelectorAll("[data-tone]").forEach((b) => b.classList.toggle("btn-active", b.dataset.tone === tone));
-            toast(`Generated ${prevLabel} draft`);
+            autoSizeDraft();
+            document.getElementById("toneMeta").textContent = `${variant.latency_ms}ms via ${variant.model_used}`;
+            pane.querySelectorAll("[data-tone]").forEach((b) => b.classList.toggle("active", b.dataset.tone === tone));
+            toast(`Updated draft: ${orig}`);
           } catch (err) {
-            toast("Draft generation failed: " + err.message);
+            toast("Draft failed: " + err.message.slice(0, 80));
           } finally {
             btn.disabled = false;
-            btn.textContent = prevLabel;
+            btn.textContent = orig;
           }
         });
       });
     }
 
-    // Filters
-    document.getElementById("stalledOnlyToggle").addEventListener("change", (e) => {
-      state.stalledOnly = e.target.checked;
-      renderQueue();
+    function renderEvalModal() {
+      const ev = state.dashboard?.eval_report;
+      const body = document.getElementById("evalModalBody");
+      const meta = document.getElementById("evalModalMeta");
+      if (!ev) return;
+
+      meta.textContent = `${ev.provider} / ${ev.model} · schema v${ev.schema_version}`;
+      const rows = Object.entries(ev.per_category_metrics || {}).map(([cat, m]) => `
+        <tr>
+          <td>${esc(CAT_LABELS[cat] || cat)}</td>
+          <td class="num">${m.support}</td>
+          <td class="num">${(m.precision * 100).toFixed(0)}%</td>
+          <td class="num">${(m.recall * 100).toFixed(0)}%</td>
+          <td class="num">${m.f1.toFixed(2)}</td>
+        </tr>
+      `).join("");
+
+      body.innerHTML = `
+        <div class="bench-summary">
+          <div class="bench-stat"><div class="lbl">Schema valid</div><div class="val">${(ev.schema_valid_rate * 100).toFixed(1)}%</div></div>
+          <div class="bench-stat"><div class="lbl">Stalled binary</div><div class="val">${(ev.stalled_binary_accuracy * 100).toFixed(1)}%</div></div>
+          <div class="bench-stat"><div class="lbl">Category acc.</div><div class="val">${(ev.category_accuracy * 100).toFixed(1)}%</div></div>
+          <div class="bench-stat"><div class="lbl">Waiting on acc.</div><div class="val">${(ev.waiting_on_accuracy * 100).toFixed(1)}%</div></div>
+        </div>
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Stall category</th>
+              <th class="num">Cases</th>
+              <th class="num">Precision</th>
+              <th class="num">Recall</th>
+              <th class="num">F1</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="mono-meta" style="margin-top:12px;">
+          Average latency: ${Math.round(ev.avg_latency_ms).toLocaleString("en-US")} ms per deal · Mismatches: ${ev.mismatches.length} / ${ev.total_cases}
+        </div>
+      `;
+    }
+
+    // Filter controls
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.statusTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.statusTab));
+        renderQueue();
+      });
     });
     document.getElementById("waitingFilter").addEventListener("change", (e) => {
       state.waitingOn = e.target.value;
@@ -1011,11 +1718,27 @@
       renderQueue();
     });
 
-    // Modal
-    const modal = document.getElementById("analyzeModal");
-    document.getElementById("openModalBtn").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    // Modals
+    const liveModal = document.getElementById("liveModal");
+    const evalModal = document.getElementById("evalModal");
+    const openEval = () => evalModal.classList.add("open");
+    const closeModals = () => {
+      liveModal.classList.remove("open");
+      evalModal.classList.remove("open");
+    };
+
+    document.getElementById("openLiveBtn").addEventListener("click", () => liveModal.classList.add("open"));
+    document.getElementById("closeLiveBtn").addEventListener("click", () => liveModal.classList.remove("open"));
+    liveModal.addEventListener("click", (e) => { if (e.target === liveModal) liveModal.classList.remove("open"); });
+
+    document.getElementById("openEvalBtn").addEventListener("click", openEval);
+    document.getElementById("kpiEvalCard").addEventListener("click", openEval);
+    document.getElementById("kpiEvalCard").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEval(); }
+    });
+    document.getElementById("closeEvalBtn").addEventListener("click", () => evalModal.classList.remove("open"));
+    document.getElementById("doneEvalBtn").addEventListener("click", () => evalModal.classList.remove("open"));
+    evalModal.addEventListener("click", (e) => { if (e.target === evalModal) evalModal.classList.remove("open"); });
 
     document.getElementById("loadSampleBtn").addEventListener("click", () => {
       document.getElementById("liveBrand").value = "NovaFit Active";
@@ -1027,7 +1750,7 @@
 Date: 2026-12-06
 Subject: NovaFit x Maya Lin — Spring Launch
 
-Hi Jordan, we're ready to move ahead at $13,500 for 1 TikTok + 1 IG Reel. Sending contract over shortly!
+Hi Jordan, we're ready to move ahead at $13,500 for 1 TikTok + 1 IG Reel. Sending contract over shortly.
 ---
 From: Sarah Chen <sarah@novafit.test>
 Date: 2026-12-08
@@ -1039,11 +1762,11 @@ From: Jordan Vega <jordan@ovotalent.test>
 Date: 2026-12-09
 Subject: Re: NovaFit x Maya Lin — Spring Launch
 
-Thanks Sarah! Perpetual Spark Ads + Net 90 usually require an add-on licensing fee and 50% upfront. Happy to keep $13,500 for 30-day organic + Net 30, or price 90-day paid usage separately — let me know what works!`;
+Thanks Sarah! Perpetual Spark Ads + Net 90 usually require an add-on licensing fee and 50% upfront. Happy to keep $13,500 for 30-day organic + Net 30, or price 90-day paid usage separately — let me know what works.`;
     });
 
-    document.getElementById("runLiveAnalyzeBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("runLiveAnalyzeBtn");
+    document.getElementById("runLiveBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("runLiveBtn");
       const errEl = document.getElementById("liveError");
       errEl.textContent = "";
       const rawText = document.getElementById("liveRawText").value.trim();
@@ -1052,7 +1775,7 @@ Thanks Sarah! Perpetual Spark Ads + Net 90 usually require an add-on licensing f
         return;
       }
       btn.disabled = true;
-      btn.textContent = "Analyzing…";
+      btn.textContent = "Analyzing...";
       try {
         const budgetVal = document.getElementById("liveBudget").value;
         const resp = await fetch("/api/analyze", {
@@ -1074,15 +1797,39 @@ Thanks Sarah! Perpetual Spark Ads + Net 90 usually require an add-on licensing f
           deal: data.deal,
           analysis: data.analysis,
         };
-        modal.classList.remove("open");
+        liveModal.classList.remove("open");
         renderQueue();
-        renderDetail();
-        toast("Live thread analyzed with " + data.analysis.model_used);
+        renderDesk();
+        toast(`Analyzed with ${data.analysis.model_used}`);
       } catch (err) {
         errEl.textContent = err.message.slice(0, 120);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Run Hybrid Analysis";
+        btn.textContent = "Run hybrid analysis";
+      }
+    });
+
+    // Keyboard shortcuts: / focuses search, Escape closes modals, j/k moves queue
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === "Escape") {
+        closeModals();
+        return;
+      }
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      } else if (e.key === "j" || e.key === "k") {
+        const list = filteredDeals();
+        if (!list.length) return;
+        const idx = Math.max(0, list.findIndex((r) => r.deal_id === state.selectedId));
+        const nextIdx = e.key === "j" ? Math.min(list.length - 1, idx + 1) : Math.max(0, idx - 1);
+        state.liveRow = null;
+        state.selectedId = list[nextIdx].deal_id;
+        state.activeTone = "default";
+        renderQueue();
+        renderDesk();
       }
     });
 
