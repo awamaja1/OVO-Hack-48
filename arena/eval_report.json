@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "adaption_ai",
+  "model": "deepseek-v4.1-flash-1017",
+  "total_cases": 24,
+  "schema_valid_rate": 1.0,
+  "stalled_binary_accuracy": 1.0,
+  "stalled_binary_f1": 1.0,
+  "category_accuracy": 1.0,
+  "category_macro_f1": 1.0,
+  "waiting_on_accuracy": 1.0,
+  "avg_latency_ms": 11893.8,
+  "per_category_metrics": {
+    "usage_rights_exclusivity_friction": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "budget_scope_mismatch": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "brand_approval_bottleneck": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "brand_ghosting_post_pitch": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "creator_bottleneck": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "payment_contract_terms_blocker": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "active_healthy": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "walk_away_or_scam": {
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "mismatches": []
+}

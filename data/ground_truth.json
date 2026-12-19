@@ -1,0 +1,188 @@
+[
+  {
+    "deal_id": "OV-001",
+    "is_stalled": true,
+    "stall_category": "usage_rights_exclusivity_friction",
+    "waiting_on": "brand",
+    "expected_red_flags": [
+      "perpetual_usage_rights",
+      "unpaid_paid_ads_whitelisting",
+      "broad_exclusivity"
+    ]
+  },
+  {
+    "deal_id": "OV-002",
+    "is_stalled": true,
+    "stall_category": "usage_rights_exclusivity_friction",
+    "waiting_on": "brand",
+    "expected_red_flags": [
+      "unpaid_paid_ads_whitelisting",
+      "broad_exclusivity"
+    ]
+  },
+  {
+    "deal_id": "OV-003",
+    "is_stalled": true,
+    "stall_category": "usage_rights_exclusivity_friction",
+    "waiting_on": "talent_manager",
+    "expected_red_flags": [
+      "perpetual_usage_rights",
+      "unpaid_paid_ads_whitelisting"
+    ]
+  },
+  {
+    "deal_id": "OV-004",
+    "is_stalled": true,
+    "stall_category": "budget_scope_mismatch",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-005",
+    "is_stalled": true,
+    "stall_category": "budget_scope_mismatch",
+    "waiting_on": "talent_manager",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-006",
+    "is_stalled": true,
+    "stall_category": "budget_scope_mismatch",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-007",
+    "is_stalled": true,
+    "stall_category": "brand_approval_bottleneck",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-008",
+    "is_stalled": true,
+    "stall_category": "brand_approval_bottleneck",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-009",
+    "is_stalled": true,
+    "stall_category": "brand_approval_bottleneck",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-010",
+    "is_stalled": true,
+    "stall_category": "brand_ghosting_post_pitch",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-011",
+    "is_stalled": true,
+    "stall_category": "brand_ghosting_post_pitch",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-012",
+    "is_stalled": true,
+    "stall_category": "brand_ghosting_post_pitch",
+    "waiting_on": "brand",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-013",
+    "is_stalled": true,
+    "stall_category": "creator_bottleneck",
+    "waiting_on": "creator",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-014",
+    "is_stalled": true,
+    "stall_category": "creator_bottleneck",
+    "waiting_on": "creator",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-015",
+    "is_stalled": true,
+    "stall_category": "creator_bottleneck",
+    "waiting_on": "creator",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-016",
+    "is_stalled": true,
+    "stall_category": "payment_contract_terms_blocker",
+    "waiting_on": "talent_manager",
+    "expected_red_flags": [
+      "slow_payment_terms",
+      "unlimited_revisions"
+    ]
+  },
+  {
+    "deal_id": "OV-017",
+    "is_stalled": true,
+    "stall_category": "payment_contract_terms_blocker",
+    "waiting_on": "brand",
+    "expected_red_flags": [
+      "slow_payment_terms"
+    ]
+  },
+  {
+    "deal_id": "OV-018",
+    "is_stalled": true,
+    "stall_category": "payment_contract_terms_blocker",
+    "waiting_on": "brand",
+    "expected_red_flags": [
+      "slow_payment_terms",
+      "unlimited_revisions"
+    ]
+  },
+  {
+    "deal_id": "OV-019",
+    "is_stalled": false,
+    "stall_category": "active_healthy",
+    "waiting_on": "none",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-020",
+    "is_stalled": false,
+    "stall_category": "active_healthy",
+    "waiting_on": "none",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-021",
+    "is_stalled": false,
+    "stall_category": "active_healthy",
+    "waiting_on": "talent_manager",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-022",
+    "is_stalled": false,
+    "stall_category": "walk_away_or_scam",
+    "waiting_on": "none",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-023",
+    "is_stalled": false,
+    "stall_category": "walk_away_or_scam",
+    "waiting_on": "none",
+    "expected_red_flags": []
+  },
+  {
+    "deal_id": "OV-024",
+    "is_stalled": false,
+    "stall_category": "walk_away_or_scam",
+    "waiting_on": "none",
+    "expected_red_flags": []
+  }
+]

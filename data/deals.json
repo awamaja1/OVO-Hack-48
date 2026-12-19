@@ -1,0 +1,930 @@
+[
+  {
+    "deal_id": "OV-001",
+    "brand_name": "ApexCore Activewear",
+    "campaign_title": "Q1 Sculpt Legging Launch",
+    "creator": {
+      "name": "Maya Lin",
+      "handle": "@mayalifts",
+      "platform": "TikTok / Instagram",
+      "niche": "fitness & strength",
+      "followers": 420000,
+      "min_rate_usd": 12000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 14000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Hannah Cole",
+        "sender_email": "hannah@apexcore.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-03T15:10:00Z",
+        "subject": "ApexCore x Maya Lin — Q1 Sculpt Launch",
+        "body": "Hi Jordan, we'd love Maya for 1 TikTok + 1 IG Reel for $14,000. We can share the creative brief once confirmed."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-04T10:20:00Z",
+        "subject": "Re: ApexCore x Maya Lin — Q1 Sculpt Launch",
+        "body": "Hey Hannah! Maya loves ApexCore. $14k works for organic deliverables with 30-day organic repost rights. Send over the agreement!"
+      },
+      {
+        "sender_name": "Hannah Cole",
+        "sender_email": "hannah@apexcore.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-07T18:45:00Z",
+        "subject": "Re: ApexCore x Maya Lin — Q1 Sculpt Launch",
+        "body": "Attached draft contract! Just to flag: our legal team included Spark Ads whitelisting and paid usage in perpetuity across Meta/TikTok, plus 12-month activewear exclusivity at the same $14k fee."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-08T14:00:00Z",
+        "subject": "Re: ApexCore x Maya Lin — Q1 Sculpt Launch",
+        "body": "Thanks Hannah — flagging that perpetual paid usage + Spark Ads + 12-month exclusivity usually triples the rate. Happy to price 90-day Spark Ads separately or keep 30-day organic at $14k. Thoughts?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-002",
+    "brand_name": "Solstice Glow Skincare",
+    "campaign_title": "Winter Barrier Serum",
+    "creator": {
+      "name": "Camila Ortiz",
+      "handle": "@camilaglows",
+      "platform": "Instagram Reels",
+      "niche": "beauty & skincare",
+      "followers": 510000,
+      "min_rate_usd": 15000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 18000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Elena Ruiz",
+        "sender_email": "elena@solsticeglow.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-02T11:00:00Z",
+        "subject": "Solstice Glow x Camila — Winter Serum",
+        "body": "We're ready to proceed at $18,000 for 2 IG Reels + 3 Stories. Sending contract over shortly."
+      },
+      {
+        "sender_name": "Elena Ruiz",
+        "sender_email": "elena@solsticeglow.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-05T16:30:00Z",
+        "subject": "Re: Solstice Glow x Camila — Winter Serum",
+        "body": "One quick addition from our paid team: we need 6 months category exclusivity covering all skincare, body care, and SPF brands, plus whitelisting rights at no added cost."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-06T09:15:00Z",
+        "subject": "Re: Solstice Glow x Camila — Winter Serum",
+        "body": "Camila already has a standing SPF partner in Q1 so broad skincare/SPF exclusivity blocks existing revenue. Can we narrow exclusivity to barrier serums only for 60 days?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-003",
+    "brand_name": "VoltStride Running",
+    "campaign_title": "Carbon Plate Shoe Drop",
+    "creator": {
+      "name": "Devon Brooks",
+      "handle": "@devonruns",
+      "platform": "TikTok / YouTube Shorts",
+      "niche": "running & endurance",
+      "followers": 280000,
+      "min_rate_usd": 8500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 11500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Samir Shah",
+        "sender_email": "samir@voltstride.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-04T14:00:00Z",
+        "subject": "VoltStride x Devon — Shoe Drop",
+        "body": "Hey Jordan, Devon's marathon content is a perfect fit. Budget is $11,500 for 1 TikTok + 1 YouTube Short."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-05T12:00:00Z",
+        "subject": "Re: VoltStride x Devon — Shoe Drop",
+        "body": "Budget works! Standard agreement caps paid media usage at 30 days. Let's finalize the shoot dates."
+      },
+      {
+        "sender_name": "Samir Shah",
+        "sender_email": "samir@voltstride.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-09T17:10:00Z",
+        "subject": "Re: VoltStride x Devon — Shoe Drop",
+        "body": "Our media agency says they can't launch the campaign unless they get unlimited usage across OOH billboards, retail screens, and dark posting forever. Let me know if Devon can waive the licensing fee."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-004",
+    "brand_name": "Kinetix Greens",
+    "campaign_title": "New Year Morning Ritual",
+    "creator": {
+      "name": "Priya Patel",
+      "handle": "@priyafuels",
+      "platform": "TikTok / Instagram",
+      "niche": "nutrition & wellness",
+      "followers": 310000,
+      "min_rate_usd": 10000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 5500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Lauren Cho",
+        "sender_email": "lauren@kinetixgreens.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-05T13:20:00Z",
+        "subject": "Kinetix Greens x Priya — Jan Campaign",
+        "body": "Hi Jordan, we'd love Priya to produce 3 TikToks, 2 IG Reels, 5 Story frames, and 6 hi-res recipe photos. Our total budget ceiling is $5,500."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-06T11:10:00Z",
+        "subject": "Re: Kinetix Greens x Priya — Jan Campaign",
+        "body": "Thanks Lauren! Priya's minimum rate for a single TikTok + Reel bundle is $10,000. For $5,500 we could potentially look at 1 Reel + Story link, or expand to the full package at $16,500. Let me know which works."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-005",
+    "brand_name": "IronPeak Menswear",
+    "campaign_title": "Holiday Athleisure Edit",
+    "creator": {
+      "name": "Marcus Reed",
+      "handle": "@marcusmoves",
+      "platform": "Instagram / TikTok",
+      "niche": "activewear & menswear",
+      "followers": 630000,
+      "min_rate_usd": 22000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 45
+    },
+    "offered_budget_usd": 13000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Derek Tan",
+        "sender_email": "derek@ironpeak.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-01T16:00:00Z",
+        "subject": "IronPeak x Marcus — Holiday Edit",
+        "body": "We're targeting Marcus for 2 Reels + 1 TikTok + in-studio lookbook stills. Initial offer is $13,000."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-02T10:30:00Z",
+        "subject": "Re: IronPeak x Marcus — Holiday Edit",
+        "body": "Marcus's baseline for a 2-video campaign is $22,000, and studio lookbook photography is an extra $6,000 production fee. Could IronPeak stretch closer to $20k for the video deliverables only?"
+      },
+      {
+        "sender_name": "Derek Tan",
+        "sender_email": "derek@ironpeak.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-04T19:00:00Z",
+        "subject": "Re: IronPeak x Marcus — Holiday Edit",
+        "body": "Oof, $20k is well above our Q4 allocation — leadership capped us at $13k all-in including the stills, unless you know a creative workaround."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-006",
+    "brand_name": "LumaForm Pilates",
+    "campaign_title": "Home Reformer Mini-Series",
+    "creator": {
+      "name": "Tessa Nguyen",
+      "handle": "@tessapilates",
+      "platform": "TikTok / Instagram",
+      "niche": "pilates & wellness",
+      "followers": 195000,
+      "min_rate_usd": 6500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 4200.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Nina Alvarez",
+        "sender_email": "nina@lumaform.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-08T10:15:00Z",
+        "subject": "LumaForm x Tessa — 4-Part Series",
+        "body": "We want Tessa to film a 4-part TikTok tutorial series (60s each, scripted) plus raw B-roll footage for our website. Budget is $4,200 plus a gifted mat."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-08T16:40:00Z",
+        "subject": "Re: LumaForm x Tessa — 4-Part Series",
+        "body": "Love the brand! Just to align on scope, Tessa's minimum is $6,500 for 1 scripted TikTok and raw footage carries a production buyout. Would you like to start with a single high-impact video test around $6,000?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-007",
+    "brand_name": "HydraPulse Drinks",
+    "campaign_title": "January Hydration Reset",
+    "creator": {
+      "name": "Noah Kim",
+      "handle": "@noahhybrid",
+      "platform": "TikTok / Instagram",
+      "niche": "hybrid training",
+      "followers": 150000,
+      "min_rate_usd": 5000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 7500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Kevin Park",
+        "sender_email": "kevin@hydrapulse.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-01T14:00:00Z",
+        "subject": "HydraPulse x Noah — Jan Launch",
+        "body": "We agree on $7,500 for 2 TikToks with 30-day organic rights. Creative concept looks awesome!"
+      },
+      {
+        "sender_name": "Kevin Park",
+        "sender_email": "kevin@hydrapulse.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-06T15:30:00Z",
+        "subject": "Re: HydraPulse x Noah — Jan Launch",
+        "body": "Quick update: script and rate are approved on my end, just waiting on our VP of Brand and legal department to sign off on the redlines. They're slammed with year-end reviews — will ping you once they clear it."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-10T11:00:00Z",
+        "subject": "Re: HydraPulse x Noah — Jan Launch",
+        "body": "Checking in on legal/VP sign-off so Noah can hold his Jan 5 filming slot!"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-008",
+    "brand_name": "VelvetThread Fashion",
+    "campaign_title": "Resort Capsule Preview",
+    "creator": {
+      "name": "Chloe Harper",
+      "handle": "@chloestyleedit",
+      "platform": "Instagram Reels",
+      "niche": "fashion & lifestyle",
+      "followers": 480000,
+      "min_rate_usd": 16000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 21000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Rachel Meyer",
+        "sender_email": "rachel@velvetthread.test",
+        "sender_role": "brand",
+        "timestamp": "2026-11-28T13:00:00Z",
+        "subject": "VelvetThread x Chloe — Resort Capsule",
+        "body": "Agreed on $21,000, 2 IG Reels + 4 Stories, 50/50 payment terms. Submitting the insertion order to finance today."
+      },
+      {
+        "sender_name": "Rachel Meyer",
+        "sender_email": "rachel@velvetthread.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-04T17:15:00Z",
+        "subject": "Re: VelvetThread x Chloe — Resort Capsule",
+        "body": "Sorry for the lag! Our finance controller and PR director are both reviewing vendor setup in our new procurement portal. Nothing on Chloe's side changed, we're just stuck waiting for the internal PO number."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-09T10:00:00Z",
+        "subject": "Re: VelvetThread x Chloe — Resort Capsule",
+        "body": "Totally understand year-end procurement queues. Any ETA on the PO so we can release the sample shipment and lock shoot dates?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-009",
+    "brand_name": "AeroFlex Gear",
+    "campaign_title": "Winter Trail Series",
+    "creator": {
+      "name": "Devon Brooks",
+      "handle": "@devonruns",
+      "platform": "TikTok / YouTube Shorts",
+      "niche": "running & endurance",
+      "followers": 280000,
+      "min_rate_usd": 8500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 10500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Toby Grant",
+        "sender_email": "toby@aeroflex.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-02T09:40:00Z",
+        "subject": "AeroFlex x Devon — Trail Series",
+        "body": "Terms are finalized at $10,500! Devon submitted his rough cut link yesterday — thank you for hitting the deadline."
+      },
+      {
+        "sender_name": "Toby Grant",
+        "sender_email": "toby@aeroflex.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-07T18:20:00Z",
+        "subject": "Re: AeroFlex x Devon — Trail Series",
+        "body": "Rough cut looks great to me, waiting on our compliance officer and product marketing team to return consolidated notes before Devon posts."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-010",
+    "brand_name": "PureStride Nutrition",
+    "campaign_title": "Protein Bar Retail Push",
+    "creator": {
+      "name": "Maya Lin",
+      "handle": "@mayalifts",
+      "platform": "TikTok / Instagram",
+      "niche": "fitness & strength",
+      "followers": 420000,
+      "min_rate_usd": 12000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 15000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Allison Greer",
+        "sender_email": "allison@purestride.test",
+        "sender_role": "brand",
+        "timestamp": "2026-11-29T16:10:00Z",
+        "subject": "PureStride x Maya — Retail Push",
+        "body": "Hi Jordan! We're launching at Target next month and Maya is top of our shortlist (~$15k budget). Could you share her media kit, audience demo split, and 2 creative hooks?"
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-11-30T11:25:00Z",
+        "subject": "Re: PureStride x Maya — Retail Push",
+        "body": "Here's Maya's updated media kit (68% US female 18-34, 6.2% avg ER) plus two Target aisle taste-test hook concepts! Let us know what you think."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-05T14:00:00Z",
+        "subject": "Re: PureStride x Maya — Retail Push",
+        "body": "Bumping this up to the top of your inbox in case it got buried — still happy to hold Maya's Target launch week!"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-011",
+    "brand_name": "GlowLab Cosmetics",
+    "campaign_title": "Lip Oil Drop",
+    "creator": {
+      "name": "Camila Ortiz",
+      "handle": "@camilaglows",
+      "platform": "Instagram Reels",
+      "niche": "beauty & skincare",
+      "followers": 510000,
+      "min_rate_usd": 15000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 19000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Monica Diaz",
+        "sender_email": "monica@glowlab.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-02T12:00:00Z",
+        "subject": "GlowLab x Camila — Lip Oil",
+        "body": "Obsessed with Camila's transitions! Estimated budget is $19k for launch week. Can you send her rate card and Q1 availability?"
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-02T15:05:00Z",
+        "subject": "Re: GlowLab x Camila — Lip Oil",
+        "body": "Sent over Camila's full rate card, media kit, and open dates (Jan 8–22). Would love to jump on a quick 10-min brief call whenever you're free!"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-012",
+    "brand_name": "ZenCore Recovery",
+    "campaign_title": "Cold Plunge & Mobility App",
+    "creator": {
+      "name": "Marcus Reed",
+      "handle": "@marcusmoves",
+      "platform": "Instagram / TikTok",
+      "niche": "activewear & menswear",
+      "followers": 630000,
+      "min_rate_usd": 22000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 45
+    },
+    "offered_budget_usd": 25000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Greg Foster",
+        "sender_email": "greg@zencore.test",
+        "sender_role": "brand",
+        "timestamp": "2026-11-26T10:00:00Z",
+        "subject": "ZenCore x Marcus — App Launch",
+        "body": "We're looking at a $25k ambassador package for Q1. Send over Marcus's pitch deck and past conversion case studies please!"
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-11-27T17:30:00Z",
+        "subject": "Re: ZenCore x Marcus — App Launch",
+        "body": "Attached custom 4-slide pitch deck + two past wellness app ROAS case studies (4.1x and 3.6x). Looking forward to feedback!"
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-04T09:00:00Z",
+        "subject": "Re: ZenCore x Marcus — App Launch",
+        "body": "Following up on the pitch deck — any update from your end?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-013",
+    "brand_name": "Forme Studio Apparel",
+    "campaign_title": "New Year Pilates Capsule",
+    "creator": {
+      "name": "Tessa Nguyen",
+      "handle": "@tessapilates",
+      "platform": "TikTok / Instagram",
+      "niche": "pilates & wellness",
+      "followers": 195000,
+      "min_rate_usd": 6500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 8000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Chloe Kim",
+        "sender_email": "chloe@formestudio.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-04T15:00:00Z",
+        "subject": "Forme Studio x Tessa — Capsule",
+        "body": "Contract is signed and product arrived on Dec 3! Just need Tessa's first draft video by Dec 10 so we hit our Dec 15 launch."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-05T09:00:00Z",
+        "subject": "Re: Forme Studio x Tessa — Capsule",
+        "body": "Looping Tessa in — @Tessa can you confirm upload timing for the rough cut?"
+      },
+      {
+        "sender_name": "Chloe Kim",
+        "sender_email": "chloe@formestudio.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-11T17:45:00Z",
+        "subject": "Re: Forme Studio x Tessa — Capsule",
+        "body": "Hey Jordan, we missed the Dec 10 draft window and haven't heard back from Tessa yet. Do we still have her locked for filming this week or should we push the launch?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-014",
+    "brand_name": "PulseFit Wearables",
+    "campaign_title": "Sleep Score Challenge",
+    "creator": {
+      "name": "Devon Brooks",
+      "handle": "@devonruns",
+      "platform": "TikTok / YouTube Shorts",
+      "niche": "running & endurance",
+      "followers": 280000,
+      "min_rate_usd": 8500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 12500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Claire Bennett",
+        "sender_email": "claire@pulsefit.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-06T14:00:00Z",
+        "subject": "PulseFit x Devon — Contract Ready",
+        "body": "Everything is approved at $12,500! We just need Devon's W-9, preferred shipping address, and confirmation that he doesn't have an active conflict with another wearable brand."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-07T10:00:00Z",
+        "subject": "Re: PulseFit x Devon — Contract Ready",
+        "body": "Thanks Claire! I texted Devon to send over his W-9 and confirm wearable exclusivity — waiting on him to reply after his race trip."
+      },
+      {
+        "sender_name": "Claire Bennett",
+        "sender_email": "claire@pulsefit.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-12T16:15:00Z",
+        "subject": "Re: PulseFit x Devon — Contract Ready",
+        "body": "Gentle bump — our warehouse closes holiday shipments on Dec 20 so we need Devon's confirmation soon to get him the band in time."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-015",
+    "brand_name": "SavorMatcha Co.",
+    "campaign_title": "Morning Matcha Routine",
+    "creator": {
+      "name": "Priya Patel",
+      "handle": "@priyafuels",
+      "platform": "TikTok / Instagram",
+      "niche": "nutrition & wellness",
+      "followers": 310000,
+      "min_rate_usd": 10000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 11000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Grace Liu",
+        "sender_email": "grace@savormatcha.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-08T11:30:00Z",
+        "subject": "SavorMatcha x Priya — Concept Check",
+        "body": "Awesome, we love the terms ($11,000, 1 TikTok + 1 Reel). Can Priya confirm which of the 3 flavors she wants to feature and approve the talking points doc?"
+      },
+      {
+        "sender_name": "Priya Patel",
+        "sender_email": "priya@creator.test",
+        "sender_role": "creator",
+        "timestamp": "2026-12-09T20:10:00Z",
+        "subject": "Re: SavorMatcha x Priya — Concept Check",
+        "body": "Hey! Swamped filming two shoots this week, I'll look at the talking points tonight and let you know!"
+      },
+      {
+        "sender_name": "Grace Liu",
+        "sender_email": "grace@savormatcha.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-13T15:00:00Z",
+        "subject": "Re: SavorMatcha x Priya — Concept Check",
+        "body": "Checking back in — still waiting on Priya's flavor pick and talking points ok so we can issue the brief link."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-016",
+    "brand_name": "NordicChic Apparel",
+    "campaign_title": "Winter Coat Lookbook",
+    "creator": {
+      "name": "Chloe Harper",
+      "handle": "@chloestyleedit",
+      "platform": "Instagram Reels",
+      "niche": "fashion & lifestyle",
+      "followers": 480000,
+      "min_rate_usd": 16000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 24000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Anders Holm",
+        "sender_email": "anders@nordicchic.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-03T13:00:00Z",
+        "subject": "NordicChic x Chloe — Contract",
+        "body": "Rate ($24,000) and creative scope are aligned! Attached is our standard vendor agreement for signature."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-04T15:20:00Z",
+        "subject": "Re: NordicChic x Chloe — Contract",
+        "body": "Reviewed the agreement — two blockers for us: section 4 lists Net 90 payment upon campaign completion (with no upfront deposit), and section 7 allows unlimited revisions. Chloe's standard is 50% upfront / 50% Net 30 and max 2 revision rounds."
+      },
+      {
+        "sender_name": "Anders Holm",
+        "sender_email": "anders@nordicchic.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-06T11:45:00Z",
+        "subject": "Re: NordicChic x Chloe — Contract",
+        "body": "Accounting rarely waives Net 90 on new vendors — I asked if we can do Net 60, haven't gotten traction yet. Let me know if Chloe can sign as-is to start shipping."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-017",
+    "brand_name": "Elevate Supplements",
+    "campaign_title": "Electrolyte Launch",
+    "creator": {
+      "name": "Marcus Reed",
+      "handle": "@marcusmoves",
+      "platform": "Instagram / TikTok",
+      "niche": "activewear & menswear",
+      "followers": 630000,
+      "min_rate_usd": 22000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 45
+    },
+    "offered_budget_usd": 30000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Dana Brooks",
+        "sender_email": "dana@elevatesupps.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-02T14:30:00Z",
+        "subject": "Elevate x Marcus — SOW",
+        "body": "Super excited to lock $30,000! Our SOW is set to Net 60 after the final post goes live, and we include a 50% kill fee waiver if creative direction shifts."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-04T10:10:00Z",
+        "subject": "Re: Elevate x Marcus — SOW",
+        "body": "For a $30k commitment, we need a 50% deposit upon signature and Net 30 balance, plus standard kill-fee protection if the campaign cancels after production starts. Can AP adjust the invoice schedule?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-018",
+    "brand_name": "AuraBalance Wellness",
+    "campaign_title": "Magnesium Sleep Gummies",
+    "creator": {
+      "name": "Priya Patel",
+      "handle": "@priyafuels",
+      "platform": "TikTok / Instagram",
+      "niche": "nutrition & wellness",
+      "followers": 310000,
+      "min_rate_usd": 10000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 13500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Owen Price",
+        "sender_email": "owen@aurabalance.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-05T16:00:00Z",
+        "subject": "AuraBalance x Priya — Draft Agreement",
+        "body": "We're aligned on $13,500 and the 2-video timeline. Please note our contract states payment is Net 60 upon campaign completion and includes unlimited revisions until brand sign-off."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-07T12:00:00Z",
+        "subject": "Re: AuraBalance x Priya — Draft Agreement",
+        "body": "Flagging two standard redlines before signing: capping revisions at 2 rounds (extra rounds billed separately) and shortening payment from Net 60 to 50% upfront / Net 30. Let us know if that works!"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-019",
+    "brand_name": "PeakMotion Athletics",
+    "campaign_title": "Spring Running Preview",
+    "creator": {
+      "name": "Devon Brooks",
+      "handle": "@devonruns",
+      "platform": "TikTok / YouTube Shorts",
+      "niche": "running & endurance",
+      "followers": 280000,
+      "min_rate_usd": 8500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 11000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Mia Santos",
+        "sender_email": "mia@peakmotion.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-17T15:00:00Z",
+        "subject": "PeakMotion x Devon — Contract Signed!",
+        "body": "Both sides signed the $11,000 agreement (50/50 Net 30, 30-day organic rights). Deposit invoice is scheduled for tomorrow morning."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-18T18:30:00Z",
+        "subject": "Re: PeakMotion x Devon — Contract Signed!",
+        "body": "Amazing! Tracking confirmed the gear arrives Monday. Devon is locked to shoot Tuesday and upload draft 1 by Dec 24."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-020",
+    "brand_name": "DewDrop Beauty",
+    "campaign_title": "Holiday Lip Balm Edit",
+    "creator": {
+      "name": "Camila Ortiz",
+      "handle": "@camilaglows",
+      "platform": "Instagram Reels",
+      "niche": "beauty & skincare",
+      "followers": 510000,
+      "min_rate_usd": 15000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 16500.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Sophie Lin",
+        "sender_email": "sophie@dewdrop.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-18T11:00:00Z",
+        "subject": "DewDrop x Camila — Draft Feedback",
+        "body": "Just watched the Reel cut — obsessed! Only one tiny tweak: swap the closing caption to include the promo code DEWDROP15. Everything else is approved."
+      },
+      {
+        "sender_name": "Jordan Vega (OVO Talent)",
+        "sender_email": "jordan@ovotalent.test",
+        "sender_role": "talent_manager",
+        "timestamp": "2026-12-19T06:00:00Z",
+        "subject": "Re: DewDrop x Camila — Draft Feedback",
+        "body": "Easy! Camila will update the caption and send the final link before noon today for scheduled posting tomorrow."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-021",
+    "brand_name": "CoreFuel Bars",
+    "campaign_title": "Gym Bag Essential",
+    "creator": {
+      "name": "Noah Kim",
+      "handle": "@noahhybrid",
+      "platform": "TikTok / Instagram",
+      "niche": "hybrid training",
+      "followers": 150000,
+      "min_rate_usd": 5000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 6200.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Ryan Ortiz",
+        "sender_email": "ryan@corefuel.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-18T20:00:00Z",
+        "subject": "CoreFuel x Noah — Quick Intro",
+        "body": "Hi Jordan, we'd love to book Noah for 1 TikTok in January at $6,200 with 30-day organic rights and 50/50 payment. Free for a quick kick-off call Monday?"
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-022",
+    "brand_name": "Gymshark",
+    "campaign_title": "VIP Global Ambassador 2027",
+    "creator": {
+      "name": "Maya Lin",
+      "handle": "@mayalifts",
+      "platform": "TikTok / Instagram",
+      "niche": "fitness & strength",
+      "followers": 420000,
+      "min_rate_usd": 12000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 35000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Brand Manager Jessica",
+        "sender_email": "gymshark.collabs.team@gmail.com",
+        "sender_role": "brand",
+        "timestamp": "2026-12-10T08:15:00Z",
+        "subject": "URGENT: $35,000 Paid Ambassador Invitation",
+        "body": "Congrats! You are selected for a $35,000 Gymshark partnership. To claim your kit and lock your contract, please pay only shipping ($89.99 ambassador fee) and message our coordinator on Telegram @gs_vip_deals within 2 hours or forfeit your spot!"
+      },
+      {
+        "sender_name": "Brand Manager Jessica",
+        "sender_email": "gymshark.collabs.team@gmail.com",
+        "sender_role": "brand",
+        "timestamp": "2026-12-12T08:20:00Z",
+        "subject": "Re: URGENT: $35,000 Paid Ambassador Invitation",
+        "body": "Click here to verify payment and claim your payout link immediately to avoid suspension from our creator roster."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-023",
+    "brand_name": "Celsius Energy",
+    "campaign_title": "Summer Tour Sponsorship",
+    "creator": {
+      "name": "Marcus Reed",
+      "handle": "@marcusmoves",
+      "platform": "Instagram / TikTok",
+      "niche": "activewear & menswear",
+      "followers": 630000,
+      "min_rate_usd": 22000.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 45
+    },
+    "offered_budget_usd": 28000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Alex Partnerships",
+        "sender_email": "payouts@c3lsius-collabs.vip",
+        "sender_role": "brand",
+        "timestamp": "2026-12-09T04:10:00Z",
+        "subject": "Celsius Paid Sponsorship — Wire Setup Required",
+        "body": "We are offering $28,000 via wire transfer / crypto USDT. Please move to WhatsApp only and send a refundable deposit of $250 to activate your brand portal account and verify your payment."
+      }
+    ]
+  },
+  {
+    "deal_id": "OV-024",
+    "brand_name": "Breeze Yoga Co.",
+    "campaign_title": "Q1 Studio Opening",
+    "creator": {
+      "name": "Tessa Nguyen",
+      "handle": "@tessapilates",
+      "platform": "TikTok / Instagram",
+      "niche": "pilates & wellness",
+      "followers": 195000,
+      "min_rate_usd": 6500.0,
+      "standard_payment_terms": "50% upfront / 50% Net 30",
+      "max_usage_days": 30
+    },
+    "offered_budget_usd": 9000.0,
+    "as_of": "2026-12-19T12:00:00Z",
+    "messages": [
+      {
+        "sender_name": "Meredith Wells",
+        "sender_email": "meredith@breezeyoga.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-03T12:00:00Z",
+        "subject": "Breeze Yoga x Tessa — Q1 Update",
+        "body": "Hi Jordan, thank you for sending Tessa's concepts! We loved her work and originally planned a $9,000 launch."
+      },
+      {
+        "sender_name": "Meredith Wells",
+        "sender_email": "meredith@breezeyoga.test",
+        "sender_role": "brand",
+        "timestamp": "2026-12-08T17:00:00Z",
+        "subject": "Re: Breeze Yoga x Tessa — Q1 Update",
+        "body": "Unfortunately our parent company froze the entire Q1 influencer marketing budget and canceled the regional launch. We won't be moving forward with any paid partnerships until Q3 at the earliest — please release Tessa's calendar hold."
+      }
+    ]
+  }
+]
