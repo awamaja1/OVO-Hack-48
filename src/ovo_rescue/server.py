@@ -20,7 +20,8 @@ DEALS_PATH = Path("data/deals.json")
 ANSWERS_PATH = Path("arena/answers.json")
 EVAL_PATH = Path("arena/eval_report.json")
 STATUS_PATH = Path("data/deal_status.json")
-STATIC_INDEX = Path(__file__).parent / "static" / "index.html"
+STATIC_DIR = Path(__file__).parent / "static"
+STATIC_INDEX = STATIC_DIR / "index.html"
 
 app = FastAPI(title="OVO Rescue", version="0.1.0")
 
@@ -84,6 +85,30 @@ def index() -> FileResponse:
     if not STATIC_INDEX.exists():
         raise HTTPException(status_code=500, detail="Dashboard UI file not found")
     return FileResponse(STATIC_INDEX)
+
+
+@app.get("/manifest.webmanifest")
+def web_manifest() -> FileResponse:
+    path = STATIC_DIR / "manifest.webmanifest"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Manifest not found")
+    return FileResponse(path, media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    path = STATIC_DIR / "sw.js"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Service worker not found")
+    return FileResponse(path, media_type="application/javascript")
+
+
+@app.get("/icon.svg")
+def app_icon() -> FileResponse:
+    path = STATIC_DIR / "icon.svg"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Icon not found")
+    return FileResponse(path, media_type="image/svg+xml")
 
 
 @app.get("/api/dashboard")

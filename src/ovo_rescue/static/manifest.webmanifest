@@ -1,0 +1,19 @@
+{
+  "name": "OVO Rescue — Stalled Deal AI Teammate",
+  "short_name": "OVO Rescue",
+  "description": "Track 3 AI teammate for creator talent managers: diagnose stalled brand deals, flag contract traps, and draft tailored rescue emails.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E0D0C",
+  "theme_color": "#0E0D0C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

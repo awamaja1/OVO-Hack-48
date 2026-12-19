@@ -250,6 +250,10 @@ def test_fastapi_endpoints(tmp_path: Path, monkeypatch) -> None:
     assert r_index.status_code == 200
     assert "OVO Rescue" in r_index.text
 
+    assert client.get("/manifest.webmanifest").status_code == 200
+    assert client.get("/sw.js").status_code == 200
+    assert client.get("/icon.svg").status_code == 200
+
     r_dash = client.get("/api/dashboard")
     assert r_dash.status_code == 200
     body = r_dash.json()
